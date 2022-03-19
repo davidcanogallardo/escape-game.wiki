@@ -1,0 +1,281 @@
+# /api/login
+
+Función backend: AuthController.php@login()
+
+Función frontend: App.js@loginPetition()
+
+Datos petición:
+
+- email: String
+- password: String
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+	data: {
+		all: {
+			created_at: "2022-03-03T23:39:15.000000Z"
+			email: "a@a.aa"
+			email_verified_at: null
+			id: 7
+			name: "a"
+			profile_photo: "{\"iconBG\":\"white\",\"icon\":\"user\",\"iconColor\":\"grey\"}"
+			updated_at: "2022-03-13T19:29:32.000000Z"
+		}, //Fila del usuario en la BD
+		friendList: [{id: int, name: String} ...],
+		name: String //Nombre de usuario
+		photo: {} //Objeto con la conf de la foto de perfil
+		requests [{id: int, name: String} ...], //Peticiones de amistad
+		token: String //Token del ususario para volver a iniciar sesion
+	}
+}
+```
+
+## TODOs
+
+- [ ]  Logarte con tu nombre de usuario
+
+# /api/register
+
+Función backend: AuthController.php@register()
+
+Función frontend: App.js@signupPetition()
+
+Datos peticion:
+
+- name: String
+- email: String
+- password: String
+- confirm_password: String
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+	data: {
+		name: String //Nombre de usuario
+		token: String //Token del ususario para volver a iniciar sesion
+	}
+}
+```
+
+## TODOs
+
+- [ ]  Registro con mail
+- [ ]  Comprobar que el usuario no esté cogido ya
+- [ ]  Minimo de caracteres en la contraseña (frontend y backend)
+
+# /api/user/sendrequest
+
+Funcionamiento:
+
+Cuando un usuario envía una solicitud de amistad a un usuario el backend busca el id del usuario al se quiere enviar la solicitud y si lo encuentra crear una fila friend_resquests donde **requester_id** es quien envía la solicitud y **addressee_id** es a quien va dirigida
+
+Función backend: UserController.php@sendRequest()
+
+Función frontend: App.js@sendFriendRequest()
+
+Datos peticion:
+
+- addressee_name: Nombre de usuario al que agregar
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+}
+```
+
+## TODOs
+
+- [x]  Dar feedback al usuario (en el frontedn) cuando el servidor responda a la petición
+- [ ]  Escribir bien el nombre de la tabla de la base de datos: friend_resquests -> friend_requests
+- [ ]  Comprobar que no se haya enviado ya una solicitud de amistad igual
+- [ ]  Comprobar que no sean ya amigos
+- [ ]  Comprobar que no se esté enviando solicitud a sí mismo
+- [ ]  Comprobar que no al usuario al que envías solicitud no te haya enviado una a ti antes
+
+# /api/user/handlerequest/{friend}/{response}
+
+Funcionamiento:
+
+Si aceptas la solcitud se inserta una fila en friend_lists y se borra la fila en friend_resquests, sino solo se borra la fila en friend_resquests
+
+Función backend: UserController.php@handleRequest($friend, $response)
+
+Función frontend: App.js@friendRequest()
+
+Datos peticion:
+
+- {friend}: Nombre de usuario al que aceptas/deniegas la solicitud de amistad
+- {response}: boolean | Si aceptas o deniegas la solicitud de amistad
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+}
+```
+
+## TODOs
+
+- [ ]  Cambiar el nombre de la función del frontend de friendRequest() a handleRequest()
+- [ ]  Comprobar que el usuario exista
+- [ ]  Comprobar que ese usuario haya enviado una solicitud al usuario que acepta / deniega
+- [x]  Devolver información al frontend con $this->handleResponse) y que borre la notificación
+
+# /api/ranking
+
+Función backend: UserController.php@getRanking()
+
+Función frontend: App.js@getRankingData()
+
+Datos respuesta:
+
+```jsx
+{
+	easy: {
+		ranking_alls: 
+			[
+				{
+					avgScore: int, 
+					name: String, 
+					user: int //id en la BD
+				}
+				...
+			]
+
+		ranking_dailies:
+			[
+				{
+					avgScore: int, 
+					name: String, 
+					user: int //id en la BD
+				}
+				...
+			]
+
+		ranking_weeklies:
+			[
+				{
+					avgScore: int, 
+					name: String, 
+					user: int //id en la BD
+				}
+				...
+			]
+	},
+	medium: {}, //lo mismo que arriba
+	hard: {}, //lo mismo que arriba
+}
+```
+
+## TODOs
+
+- [ ]  Pensar cosas que le falten a la petición
+
+# /user/addgame/{level}/{time}
+
+Función backend: UserController.php@addGame($level, $time)
+
+Función frontend: App.js@updateRanking()
+
+Datos peticion:
+
+- {level}: **ID** del nivel
+- {time}: int | Tiempo en segundos
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+}
+```
+
+## TODOs
+
+- [ ]  Pensar cosas que le falten a la petición
+
+# /user/update/photo
+
+Función backend: UserController.php@updatePhoto()
+
+Función frontend: App.js@updatePhoto()
+
+Datos peticion:
+
+- photo: {currentBG:  String, currentIcon: String, currentIconColor:  String}
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+}
+```
+
+## TODOs
+
+- [ ]  Comprobar se haya enviado una foto de perfil válida (en el backend)
+
+# /api/user/listrequests
+
+Funcionamiento:
+
+Devuelve los usuarios que hayan enviado una solicitud de amistad al id del usuario que hace la consulta. Mediante window.setInterval se llamada esta función cada X segundos al logarte o al recargar la página si estás logado (App.js - mounted()) para que recibir nuevas peticiones de amistad.
+
+Función backend: UserController.php@friendList()
+
+Función frontend: App.js@updateFriendRequest()
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+	data: {
+		requests: [{id: id, name: String}...]
+	}
+}
+```
+
+## TODOs
+
+- [ ]  Comprobar se haya enviado una foto de perfil válida (en el backend)
+
+# /api/friendlist
+
+Función backend: UserController.php@friendList()
+
+Función frontend: App.js@updateFriendList()
+
+Datos respuesta:
+
+```jsx
+{
+	success: boolean,
+	message: String,
+	data: {
+		query: [{id: id, name: String}...]
+	}
+}
+```
+
+## TODOs
+
+- [ ]  Cambiar la ruta de api a /api/user/friendlist
+- [ ]  Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
+- [ ]  Cambiar la peticion de post a get (en api.php)
