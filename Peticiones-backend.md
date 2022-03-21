@@ -299,6 +299,11 @@ Datos Respuesta:
 
 
 # /api/user/userhistory/{name}
+Funcion backend: UserController@getUserHistory()  
+Funcion frontend:  
+
+Datos Peticion:  
+* {name}: String | Nombre del usuario que queremos obtener el historial.
 
 Datos Respuesta:
 ```jsx
