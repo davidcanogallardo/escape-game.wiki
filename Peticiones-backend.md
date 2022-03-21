@@ -36,7 +36,7 @@ Datos respuesta:
 
 ## TODOs
 
-- [ ]  Logarte con tu nombre de usuario
+- [X]  Logarte con tu nombre de usuario
 
 # /api/register
 
