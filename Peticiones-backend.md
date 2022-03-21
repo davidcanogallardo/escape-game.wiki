@@ -66,7 +66,7 @@ Datos respuesta:
 
 ## TODOs
 
-- [ ]  Registro con mail
+- [ ]  Validar mail al registrarse
 - [ ]  Comprobar que el usuario no esté cogido ya
 - [ ]  Minimo de caracteres en la contraseña (frontend y backend)
 
