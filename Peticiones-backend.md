@@ -273,6 +273,51 @@ Datos respuesta:
 	}
 }
 ```
+# /api/user/userinfo/{id}
+Función Backend: UserController.php@getUserInfo()  
+Funcion FrontEnd: App.js@getFriendData()
+
+Datos peticion:
+* {id}: int | id del usuario del que quieres obtener información.
+
+Datos Respuesta:
+```jsx
+{
+    "success": boolean,
+    "data": {
+        "requests": [
+            {
+                "id": int,
+                "name": String,
+                "profile_photo": JSON
+            }
+        ]
+    },
+    "message": String
+}
+```
+
+
+# /api/user/userhistory/{name}
+
+Datos Respuesta:
+```jsx
+{
+    "success": boolean,
+    "data": {
+        "requests": [
+            {
+                "id": int,
+                "user": int,
+                "level": int,
+                "time": int
+            }
+        ]
+    },
+    "message": String
+}
+
+```
 
 ## TODOs
 
