@@ -329,3 +329,23 @@ Datos Respuesta:
 - [ ]  Cambiar la ruta de api a /api/user/friendlist
 - [ ]  Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
 - [ ]  Cambiar la peticion de post a get (en api.php)
+
+# /api/getmaps/{diff}
+Funcionamiento: 
+
+Al llamar a la función **getRandomMap()** del **Game.js** hace la petición **/api/getmaps/{diff}** al servidor y devuelve los **ids de los mapas** con la dificultad que le especifiques
+
+Función backend: GameController.php@getMaps()  
+Función frontend: Game.js@getRandomMap()
+
+Datos petición:
+* {diff}: Dificultad de los mapas que deseas
+
+Datos respuesta:
+```
+[{"id":1},{"id":2}]
+```
+
+## TODOs
+
+- [ ]  Posibilidad de hacer que devuelva todos los datos del mapa no solo el id?
