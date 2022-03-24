@@ -343,7 +343,24 @@ Datos petición:
 
 Datos respuesta:
 ```
-[{"id":1},{"id":2}]
+[
+    {
+        "id": 6,
+        "name": "1-1",
+        "difficulty": "easy",
+        "nChallenge": 1,
+        "created_at": "2022-03-24 19:22:10",
+        "updated_at": "2022-03-24 19:22:10"
+    },
+    {
+        "id": 7,
+        "name": "1-2",
+        "difficulty": "easy",
+        "nChallenge": 1,
+        "created_at": "2022-03-24 19:22:10",
+        "updated_at": "2022-03-24 19:22:10"
+    }
+]
 ```
 
 ## TODOs
