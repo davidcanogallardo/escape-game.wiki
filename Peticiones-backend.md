@@ -1,8 +1,9 @@
-# /api/login
+# AUTH
+## POST /api/login
 
 Función backend: AuthController.php@login()
 
-Función frontend: App.js@loginPetition()
+Función frontend: App.js@login()
 
 Datos petición:
 
@@ -24,25 +25,40 @@ Datos respuesta:
 			name: "a"
 			profile_photo: "{\"iconBG\":\"white\",\"icon\":\"user\",\"iconColor\":\"grey\"}"
 			updated_at: "2022-03-13T19:29:32.000000Z"
-		}, //Fila del usuario en la BD
-		friendList: [{id: int, name: String} ...],
-		name: String //Nombre de usuario
-		photo: {} //Objeto con la conf de la foto de perfil
-		requests [{id: int, name: String} ...], //Peticiones de amistad
-		token: String //Token del ususario para volver a iniciar sesion
+		}, // Fila del usuario en la BD
+		friendList: [
+            {
+                id: int, 
+                name: String
+                profile_photo: {
+                    iconBG: String
+                    icon: String
+                    iconColor: String
+                }
+            } 
+            ...
+        ],
+		name: String, // Nombre de usuario
+		photo: {
+            iconBG: String
+            icon: String
+            iconColor: String
+        }, // Objeto con la conf de la foto de perfil
+		requests [{id: int, name: String} ...], // Peticiones de amistad
+		token: String // Token del ususario para volver a iniciar sesion
 	}
 }
 ```
 
-## TODOs
+### TODOs
 
-- [X]  Logarte con tu nombre de usuario
+- [x] Logarte con tu nombre de usuario
 
-# /api/register
+## POST /api/register
 
 Función backend: AuthController.php@register()
 
-Función frontend: App.js@signupPetition()
+Función frontend: App.js@signup()
 
 Datos peticion:
 
@@ -58,19 +74,20 @@ Datos respuesta:
 	success: boolean,
 	message: String,
 	data: {
-		name: String //Nombre de usuario
-		token: String //Token del ususario para volver a iniciar sesion
+		name: String // Nombre de usuario
+		token: String // Token del ususario para volver a iniciar sesion
 	}
 }
 ```
 
-## TODOs
+### TODOs
 
-- [ ]  Validar mail al registrarse
-- [ ]  Comprobar que el usuario no esté cogido ya
-- [ ]  Minimo de caracteres en la contraseña (frontend y backend)
+- [ ] Validar mail al registrarse
+- [ ] Comprobar que el usuario no esté cogido ya
+- [ ] Minimo de caracteres en la contraseña (frontend y backend)
 
-# /api/user/sendrequest
+# USER
+## PUT /api/user/friend-request
 
 Funcionamiento:
 
@@ -93,24 +110,24 @@ Datos respuesta:
 }
 ```
 
-## TODOs
+### TODOs
 
-- [x]  Dar feedback al usuario (en el frontedn) cuando el servidor responda a la petición
-- [ ]  Escribir bien el nombre de la tabla de la base de datos: friend_resquests -> friend_requests
-- [ ]  Comprobar que no se haya enviado ya una solicitud de amistad igual
-- [ ]  Comprobar que no sean ya amigos
-- [ ]  Comprobar que no se esté enviando solicitud a sí mismo
-- [ ]  Comprobar que no al usuario al que envías solicitud no te haya enviado una a ti antes
+- [x] Dar feedback al usuario (en el frontedn) cuando el servidor responda a la petición
+- [ ] Escribir bien el nombre de la tabla de la base de datos: friend_resquests -> friend_requests
+- [ ] Comprobar que no se haya enviado ya una solicitud de amistad igual
+- [ ] Comprobar que no sean ya amigos
+- [ ] Comprobar que no se esté enviando solicitud a sí mismo
+- [ ] Comprobar que no al usuario al que envías solicitud no te haya enviado una a ti antes
 
-# /api/user/handlerequest/{friend}/{response}
+## PUT /api/user/handle-request/{friend}/{response}
 
 Funcionamiento:
 
 Si aceptas la solcitud se inserta una fila en friend_lists y se borra la fila en friend_resquests, sino solo se borra la fila en friend_resquests
 
-Función backend: UserController.php@handleRequest($friend, $response)
+Función backend: UserController.php@handleFriendRequest($friend, $response)
 
-Función frontend: App.js@friendRequest()
+Función frontend: App.js@handleFriendRequest()
 
 Datos peticion:
 
@@ -126,68 +143,19 @@ Datos respuesta:
 }
 ```
 
-## TODOs
+### TODOs
 
-- [ ]  Cambiar el nombre de la función del frontend de friendRequest() a handleRequest()
-- [ ]  Comprobar que el usuario exista
-- [ ]  Comprobar que ese usuario haya enviado una solicitud al usuario que acepta / deniega
-- [x]  Devolver información al frontend con $this->handleResponse) y que borre la notificación
+- [ ] Cambiar el nombre de la función del frontend de friendRequest() a handleRequest()
+- [ ] Comprobar que el usuario exista
+- [ ] Comprobar que ese usuario haya enviado una solicitud al usuario que acepta / deniega
+- [x] Devolver información al frontend con $this->handleResponse) y que borre la notificación
 
-# /api/ranking
 
-Función backend: UserController.php@getRanking()
-
-Función frontend: App.js@getRankingData()
-
-Datos respuesta:
-
-```jsx
-{
-	easy: {
-		ranking_alls: 
-			[
-				{
-					avgScore: int, 
-					name: String, 
-					user: int //id en la BD
-				}
-				...
-			]
-
-		ranking_dailies:
-			[
-				{
-					avgScore: int, 
-					name: String, 
-					user: int //id en la BD
-				}
-				...
-			]
-
-		ranking_weeklies:
-			[
-				{
-					avgScore: int, 
-					name: String, 
-					user: int //id en la BD
-				}
-				...
-			]
-	},
-	medium: {}, //lo mismo que arriba
-	hard: {}, //lo mismo que arriba
-}
-```
-
-## TODOs
-
-- [ ]  Pensar cosas que le falten a la petición
-
-# /user/addgame/{level}/{time}
+## PUT /user/game/{level}/{time}
 
 Función backend: UserController.php@addGame($level, $time)
 
-Función frontend: App.js@updateRanking()
+Función frontend: App.js@addGame()
 
 Datos peticion:
 
@@ -203,11 +171,11 @@ Datos respuesta:
 }
 ```
 
-## TODOs
+### TODOs
 
-- [ ]  Pensar cosas que le falten a la petición
+- [ ] Pensar cosas que le falten a la petición
 
-# /user/update/photo
+## PUT /user/update/photo
 
 Función backend: UserController.php@updatePhoto()
 
@@ -215,7 +183,7 @@ Función frontend: App.js@updatePhoto()
 
 Datos peticion:
 
-- photo: {currentBG:  String, currentIcon: String, currentIconColor:  String}
+- photo: {currentBG: String, currentIcon: String, currentIconColor: String}
 
 Datos respuesta:
 
@@ -226,19 +194,19 @@ Datos respuesta:
 }
 ```
 
-## TODOs
+### TODOs
 
-- [ ]  Comprobar se haya enviado una foto de perfil válida (en el backend)
+- [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
-# /api/user/listrequests
+## GET /api/user/notification
 
 Funcionamiento:
 
 Devuelve los usuarios que hayan enviado una solicitud de amistad al id del usuario que hace la consulta. Mediante window.setInterval se llamada esta función cada X segundos al logarte o al recargar la página si estás logado (App.js - mounted()) para que recibir nuevas peticiones de amistad.
 
-Función backend: UserController.php@friendList()
+Función backend: UserController.php@getNotification()
 
-Función frontend: App.js@updateFriendRequest()
+Función frontend: App.js@getNotification()
 
 Datos respuesta:
 
@@ -252,15 +220,15 @@ Datos respuesta:
 }
 ```
 
-## TODOs
+### TODOs
 
-- [ ]  Comprobar se haya enviado una foto de perfil válida (en el backend)
+- [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
-# /api/friendlist
+## GET /api/user/friendlist
 
-Función backend: UserController.php@friendList()
+Función backend: UserController.php@getFriendList()
 
-Función frontend: App.js@updateFriendList()
+Función frontend: App.js@getFriendList()
 
 Datos respuesta:
 
@@ -273,14 +241,18 @@ Datos respuesta:
 	}
 }
 ```
-# /api/user/userinfo/{id}
+
+## GET /api/user/userinfo/{id}
+
 Función Backend: UserController.php@getUserInfo()  
-Funcion FrontEnd: App.js@getFriendData()
+Funcion FrontEnd: App.js@getUserInfo()
 
 Datos peticion:
-* {id}: int | id del usuario del que quieres obtener información.
+
+- {id}: int | id del usuario del que quieres obtener información.
 
 Datos Respuesta:
+
 ```jsx
 {
     "success": boolean,
@@ -289,7 +261,11 @@ Datos Respuesta:
             {
                 "id": int,
                 "name": String,
-                "profile_photo": JSON
+                "profile_photo": {
+                    iconBG: String
+                    icon: String
+                    iconColor: String
+                }
             }
         ]
     },
@@ -297,15 +273,17 @@ Datos Respuesta:
 }
 ```
 
+## GET /api/user/history/
 
-# /api/user/userhistory/{name}
-Funcion backend: UserController@getUserHistory()  
-Funcion frontend:  
+Funcion backend: UserController@getGameHistory()  
+Funcion frontend:
 
-Datos Peticion:  
-* {name}: String | Nombre del usuario que queremos obtener el historial.
+Datos Peticion:
+
+- {name}: String | Nombre del usuario que queremos obtener el historial.
 
 Datos Respuesta:
+
 ```jsx
 {
     "success": boolean,
@@ -324,24 +302,79 @@ Datos Respuesta:
 
 ```
 
-## TODOs
+### TODOs
 
-- [ ]  Cambiar la ruta de api a /api/user/friendlist
-- [ ]  Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
-- [ ]  Cambiar la peticion de post a get (en api.php)
+- [ ] Cambiar la ruta de api a /api/user/friendlist
+- [ ] Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
+- [ ] Cambiar la peticion de post a get (en api.php)
 
-# /api/getmaps/{diff}
-Funcionamiento: 
+
+# GAME
+## GET /api/game/ranking
+
+Función backend: UserController.php@getRanking()
+
+Función frontend: App.js@getRankingData()
+
+Datos respuesta:
+
+```jsx
+{
+easy: {
+    ranking_alls:
+        [
+            {
+                avgScore: int,
+                name: String,
+                user: int //id en la BD
+            }
+            ...
+        ]
+
+    ranking_dailies:
+        [
+            {
+                avgScore: int,
+                name: String,
+                user: int //id en la BD
+            }
+            ...
+        ]
+
+    ranking_weeklies:
+        [
+            {
+                avgScore: int,
+                name: String,
+                user: int //id en la BD
+            }
+            ...
+        ]
+},
+medium: {}, //lo mismo que arriba
+hard: {}, //lo mismo que arriba
+}
+```
+
+### TODOs
+
+- [ ] Pensar cosas que le falten a la petición
+
+## GET /api/game/random-map/{difficulty}
+
+Funcionamiento:
 
 Al llamar a la función **getRandomMap()** del **Game.js** hace la petición **/api/getmaps/{diff}** al servidor y devuelve los **ids de los mapas** con la dificultad que le especifiques
 
-Función backend: GameController.php@getMaps()  
+Función backend: GameController.php@getRandomMap()  
 Función frontend: Game.js@getRandomMap()
 
 Datos petición:
-* {diff}: Dificultad de los mapas que deseas
+
+- {difficulty}: Dificultad de los mapas que deseas
 
 Datos respuesta:
+
 ```
 [
     {
@@ -363,6 +396,6 @@ Datos respuesta:
 ]
 ```
 
-## TODOs
+### TODOs
 
-- [ ]  Posibilidad de hacer que devuelva todos los datos del mapa no solo el id?
+- [x] Posibilidad de hacer que devuelva todos los datos del mapa no solo el id?
