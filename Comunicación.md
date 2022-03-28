@@ -39,7 +39,7 @@ if(this.queue[diff].length==0){
     //Vaciar cola.
 }
 ```
-Si no hay ningun jugador en cola este primer jugador sera el host de la partida, esto es necesario para el peer y la creacion de los mapas.
+Si no hay ningun jugador en cola este primer jugador sera el host de la partida, esto es necesario para el peer y la creacion del juego.
 Lo primero que se hace es crear a un jugador:
 ```js
     const player = {
@@ -51,25 +51,26 @@ Lo primero que se hace es crear a un jugador:
         diff: diff // Dificultad para crear la configuracion del juego
     }
 ```
-Una vez ha creado el jugador se crea el nombre de la sala con el ID del socket del jugador:
+Una vez se ha creado el jugador se crea el nombre de la sala con el ID del socket del jugador:
 ```js
 let roomName = "Room_"+socket.id;
 ```
-Cuando sea creado el nombre se une al jugador a la sala:
+Cuando se ha creado el nombre se une al jugador a la sala:
 ```js
 socket.join(roomName);
 ```
 Ahora que el jugador esta en una sala se recoge la sala para añadirle atributos:
 ```js
     var _room = this.io.sockets.adapter.rooms.get(roomName);
-    socket.room = _room;
-    socket.room.countEndZone = 0;
-    socket.room.id = roomName;
+    socket.room = _room; 
+    socket.room.countEndZone = 0; // Numero de jugadores en la zona final
+    socket.room.id = roomName; // Guarda el nombre de la sala
 ```
 Por ultimo se guarda al jugador en la cola correspondiente:
 ```js
     this.queue[player.diff].push(player);
 ```
+
 
 
 
