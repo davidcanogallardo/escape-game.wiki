@@ -197,8 +197,6 @@ Ahora hay que crear los proxy hosts en:
 
 ![Untitled](https://imgur.com/LH0ArLr.png)
 
-# →
-
 ![Untitled](https://imgur.com/yYIM650.png)
 
 En todos los proxy host “Forward Hostname / IP” hay que poner la IP de la máquina. Probé con [localhost](http://localhost) pero creo que no me iba así que puse la IP.
