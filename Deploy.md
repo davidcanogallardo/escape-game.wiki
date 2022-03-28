@@ -24,17 +24,18 @@ Copiar fuera de la carpeta de frontend la carpeta “server”
 
 Y crear un directorio llamado nginx para el nginx proxy manager
 
-Resultado:
-
-[Imgur](https://imgur.com/hgvwiva)
+Resultado:  
+![imgur](https://imgur.com/hgvwiva.png)
 
 En el front hay que cambiar las rutas del backend y del node
 
 backend en el archivo App.js:
 
+![Untitled](https://imgur.com/99aP285.png)
+
 node en el archivo index.html:
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/9a21a330-19ff-4a4a-8d91-cf0eac115218/Untitled.png)
+![Untitled](https://imgur.com/WegLacD.png)
 
 # 2. Levantar contendores
 
@@ -182,32 +183,37 @@ Finalmente instalar duckdns siguiendo el tutorial de su web: [https://www.duckdn
 
 Ahora está todo configurado para que cuando se entre a una de las 3 zonas DNS redirija a la IP del servidor el siguiente paso es crear las redirecciones en nginx proxy manager para que, por ejemplo, al ir a [www.nullpointer.cat](http://www.nullpointer.cat) lleve a la página web.
 
-Ir a:
+Ir a:  
+![Untitled](https://imgur.com/7zGTl35.png)
 
-Crear un nuevo certificado con lets encrypt
+Crear un nuevo certificado con lets encrypt:  
+![Untitled](https://imgur.com/7ETiQfB.png)
 
-En domain names poner los 3 dominios para api, node y web y darle Test server reachability para comprobar que 
+En domain names poner los 3 dominios para api, node y web y darle Test server reachability para comprobar que las rutas apunten al Nginx Proxy Manager:  
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bab225ba-6d19-4f19-aafe-f67069823cbb/Untitled.png)
+![Untitled](https://imgur.com/dqnDJP6.png)
 
 Ahora hay que crear los proxy hosts en:
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e7534e32-2acc-47dc-be2f-d08d976526dc/Untitled.png)
+![Untitled](https://imgur.com/LH0ArLr.png)
 
 # →
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e731ad76-481d-4143-9da1-2a81a3cb296c/Untitled.png)
+![Untitled](https://imgur.com/yYIM650.png)
 
 En todos los proxy host “Forward Hostname / IP” hay que poner la IP de la máquina. Probé con [localhost](http://localhost) pero creo que no me iba así que puse la IP.
 
 Web conf:
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e8c4f9c0-2361-47c2-bfb7-546a308aeafa/Untitled.png)
+![Untitled](https://imgur.com/5qbBxYk.png)
+![Untitled](https://imgur.com/dIp3crX.png)
 
 Api conf:
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/58648c7e-4c25-42d6-9c43-ca03b0d05b36/Untitled.png)
+![Untitled](https://imgur.com/eZY9KCS.png)
+![Untitled](https://imgur.com/iLPnF2I.png)
 
 Node conf:
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d23d7d8f-a7f6-43ca-ae65-ead7b0a989b1/Untitled.png)
+![Untitled](https://imgur.com/wmvXgQ1.png)
+![Untitled](https://imgur.com/7wjXtYL.png)
