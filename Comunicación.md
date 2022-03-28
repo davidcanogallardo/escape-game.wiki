@@ -12,7 +12,7 @@ Una vez el jugador esta en cola se queda esperando a que otro jugador con la mis
 
 Una vez hay dos jugadores en la cola, el servidor inicia el proceso de crear una sala de socket e introducir ambos jugadores en la sala.
 
-Funcionamiento de la cola:
+### Funcionamiento de la cola:
 Dentro del servidor tenemos una estructura de cola que es un objeto con tres arrays, una para cada dificultad:
 ```js
 this.queue = {
