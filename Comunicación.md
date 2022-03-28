@@ -6,9 +6,74 @@
 ## Cola 
 Para iniciar el proceso de cola, el jugador tiene que buscar partida, cuando le da a buscar partida emite un evento al servidor para poner al jugador en cola.
 
+> Boton de buscar partida en vue/components/select-solo-duo.js    
+
 Una vez el jugador esta en cola se queda esperando a que otro jugador con la misma dificultad entre en la cola.
 
 Una vez hay dos jugadores en la cola, el servidor inicia el proceso de crear una sala de socket e introducir ambos jugadores en la sala.
+
+Funcionamiento de la cola:
+Dentro del servidor tenemos una estructura de cola que es un objeto con tres arrays, una para cada dificultad:
+```js
+this.queue = {
+    easy: [],
+    medium: [],
+    hard: []
+}
+```
+Cuando se recibe el emit de 'startQueue' se llama a la funcion manageQueue que se encarga de introducir a los jugadores en cola y emparejar a los jugadores.  
+Cuando un jugador busca partida y no hay nadie en cola se establece como host de la sala e iniciador. (Sala pasa a llamarse por su ID).
+
+Lo que hace el servidor es coger la dificultad que se le pasa por los eventos y comprueba si en la cola de dicha dificultad hay algun jugador:
+```js
+if(this.queue[diff].length==0){
+    // Host
+    // Crear Jugador
+    // Crear Sala
+    // Unir Host a la sala   
+} else{
+    // Guest
+    // Crear Jugador
+    // Unir Jugador a la sala
+    // Emit partida encontrada
+    //Vaciar cola.
+}
+```
+Si no hay ningun jugador en cola este primer jugador sera el host de la partida, esto es necesario para el peer y la creacion de los mapas.
+Lo primero que se hace es crear a un jugador:
+```js
+    const player = {
+        id: socket.id,
+        username: user,
+        x: 100, // Posicion por defecto
+        y: 250, // Posicion por defecto
+        initiator: true, // Iniciador para peer
+        diff: diff // Dificultad para crear la configuracion del juego
+    }
+```
+Una vez ha creado el jugador se crea el nombre de la sala con el ID del socket del jugador:
+```js
+let roomName = "Room_"+socket.id;
+```
+Cuando sea creado el nombre se une al jugador a la sala:
+```js
+socket.join(roomName);
+```
+Ahora que el jugador esta en una sala se recoge la sala para añadirle atributos:
+```js
+    var _room = this.io.sockets.adapter.rooms.get(roomName);
+    socket.room = _room;
+    socket.room.countEndZone = 0;
+    socket.room.id = roomName;
+```
+Por ultimo se guarda al jugador en la cola correspondiente:
+```js
+    this.queue[player.diff].push(player);
+```
+
+
+
+
 
 Una vez estan los dos jugadores dentro de la sala de socket el servidor envia un emit a todos los jugadores de la sala para que comienzen con el emparejamiento de Peer.
 
