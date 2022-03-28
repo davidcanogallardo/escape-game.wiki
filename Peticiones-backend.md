@@ -198,15 +198,15 @@ Datos respuesta:
 
 - [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
-## GET /api/user/notification
+## GET /api/user/notification-list
 
 Funcionamiento:
 
 Devuelve los usuarios que hayan enviado una solicitud de amistad al id del usuario que hace la consulta. Mediante window.setInterval se llamada esta función cada X segundos al logarte o al recargar la página si estás logado (App.js - mounted()) para que recibir nuevas peticiones de amistad.
 
-Función backend: UserController.php@getNotification()
+Función backend: UserController.php@getNotificationList()
 
-Función frontend: App.js@getNotification()
+Función frontend: App.js@getNotificationList()
 
 Datos respuesta:
 
@@ -224,7 +224,7 @@ Datos respuesta:
 
 - [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
-## GET /api/user/friendlist
+## GET /api/user/friend-list
 
 Función backend: UserController.php@getFriendList()
 
@@ -304,9 +304,8 @@ Datos Respuesta:
 
 ### TODOs
 
-- [ ] Cambiar la ruta de api a /api/user/friendlist
-- [ ] Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
-- [ ] Cambiar la peticion de post a get (en api.php)
+- [x] Cambiar la ruta de api a /api/user/friend-list
+- [x] Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
 
 
 # GAME
