@@ -22,7 +22,7 @@ this.queue = {
 }
 ```
 Cuando se recibe el emit de 'startQueue' se llama a la funcion manageQueue que se encarga de introducir a los jugadores en cola y emparejar a los jugadores.  
-Cuando un jugador busca partida y no hay nadie en cola se establece como host de la sala e iniciador. (Sala pasa a llamarse por su ID).
+Cuando un jugador busca partida y no hay nadie en cola se establece como host de la sala e iniciador. (La sala pasa a llamarse por su ID).
 
 Lo que hace el servidor es coger la dificultad que se le pasa por los eventos y comprueba si en la cola de dicha dificultad hay algun jugador:
 ```js
