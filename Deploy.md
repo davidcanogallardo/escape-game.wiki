@@ -26,7 +26,7 @@ Y crear un directorio llamado nginx para el nginx proxy manager
 
 Resultado:
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f06c28ec-564f-4eea-8c8f-7b397b1c5f85/Untitled.png)
+[Imgur](https://imgur.com/hgvwiva)
 
 En el front hay que cambiar las rutas del backend y del node
 
