@@ -1,5 +1,5 @@
-# AUTH
-## POST /api/login
+# 1. AUTH
+## 1.1. POST /api/login
 
 Función backend: AuthController.php@login()
 
@@ -50,11 +50,11 @@ Datos respuesta:
 }
 ```
 
-### TODOs
+### 1.1.1 TODOs
 
 - [x] Logarte con tu nombre de usuario
 
-## POST /api/register
+## 1.2. POST /api/register
 
 Función backend: AuthController.php@register()
 
@@ -80,14 +80,14 @@ Datos respuesta:
 }
 ```
 
-### TODOs
+### 1.2.1 TODOs
 
 - [ ] Validar mail al registrarse
 - [ ] Comprobar que el usuario no esté cogido ya
 - [ ] Minimo de caracteres en la contraseña (frontend y backend)
 
-# USER
-## PUT /api/user/friend-request
+# 2. USER
+## 2.1. PUT /api/user/friend-request
 
 Funcionamiento:
 
@@ -110,7 +110,7 @@ Datos respuesta:
 }
 ```
 
-### TODOs
+### 2.1.1. TODOs
 
 - [x] Dar feedback al usuario (en el frontedn) cuando el servidor responda a la petición
 - [ ] Escribir bien el nombre de la tabla de la base de datos: friend_resquests -> friend_requests
@@ -119,7 +119,7 @@ Datos respuesta:
 - [ ] Comprobar que no se esté enviando solicitud a sí mismo
 - [ ] Comprobar que no al usuario al que envías solicitud no te haya enviado una a ti antes
 
-## PUT /api/user/handle-request/{friend}/{response}
+## 2.2. PUT /api/user/handle-request/{friend}/{response}
 
 Funcionamiento:
 
@@ -143,7 +143,7 @@ Datos respuesta:
 }
 ```
 
-### TODOs
+### 2.2.1 TODOs
 
 - [ ] Cambiar el nombre de la función del frontend de friendRequest() a handleRequest()
 - [ ] Comprobar que el usuario exista
@@ -151,7 +151,7 @@ Datos respuesta:
 - [x] Devolver información al frontend con $this->handleResponse) y que borre la notificación
 
 
-## PUT /user/game/{level}/{time}
+## 2.3. PUT /user/game/{level}/{time}
 
 Función backend: UserController.php@addGame($level, $time)
 
@@ -171,11 +171,11 @@ Datos respuesta:
 }
 ```
 
-### TODOs
+### 2.3.1 TODOs
 
 - [ ] Pensar cosas que le falten a la petición
 
-## PUT /user/update/photo
+## 2.4. PUT /user/update/photo
 
 Función backend: UserController.php@updatePhoto()
 
@@ -194,11 +194,11 @@ Datos respuesta:
 }
 ```
 
-### TODOs
+### 2.4.1 TODOs
 
 - [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
-## GET /api/user/notification-list
+## 2.5. GET /api/user/notification-list
 
 Funcionamiento:
 
@@ -220,11 +220,11 @@ Datos respuesta:
 }
 ```
 
-### TODOs
+### 2.5.1 TODOs
 
 - [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
-## GET /api/user/friend-list
+## 2.6. GET /api/user/friend-list
 
 Función backend: UserController.php@getFriendList()
 
@@ -242,7 +242,7 @@ Datos respuesta:
 }
 ```
 
-## GET /api/user/userinfo/{id}
+## 2.7. GET /api/user/userinfo/{id}
 
 Función Backend: UserController.php@getUserInfo()  
 Funcion FrontEnd: App.js@getUserInfo()
@@ -273,7 +273,7 @@ Datos Respuesta:
 }
 ```
 
-## GET /api/user/history/
+## 2.8. GET /api/user/history/
 
 Funcion backend: UserController@getGameHistory()  
 Funcion frontend:
@@ -302,14 +302,14 @@ Datos Respuesta:
 
 ```
 
-### TODOs
+### 2.8.1 TODOs
 
 - [x] Cambiar la ruta de api a /api/user/friend-list
 - [x] Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
 
 
-# GAME
-## GET /api/game/ranking
+# 3. GAME 
+## 3.1. GET /api/game/ranking
 
 Función backend: UserController.php@getRanking()
 
@@ -355,11 +355,11 @@ hard: {}, //lo mismo que arriba
 }
 ```
 
-### TODOs
+### 3.1.1 TODOs
 
 - [ ] Pensar cosas que le falten a la petición
 
-## GET /api/game/random-map/{difficulty}
+## 3.2. GET /api/game/random-map/{difficulty}
 
 Funcionamiento:
 
@@ -395,6 +395,6 @@ Datos respuesta:
 ]
 ```
 
-### TODOs
+### 3.2.1 TODOs
 
 - [x] Posibilidad de hacer que devuelva todos los datos del mapa no solo el id?
