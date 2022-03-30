@@ -23,7 +23,6 @@ socket.on("chatUserConnect", (username) => {
 });
 ```
 
-
 ```jsx
 connectUserToChat(username, socket){
     this.chatUsers[username] = socket.id
@@ -41,6 +40,23 @@ De esta manera cuando otro usuario quiera enviar un mensaje a un usuario consult
 
 ```jsx
 this.io.to(socketId).emit("newMessage", data)
+```
+
+### Enviar un mensaje a otro jugador
+Para enviar un mensaje hay que entrar al chat de un jugador. El componente de chat, al crearse, llama a la función ``setReceiver(username)`` de ``chat-client.js`` para establecer el nombre de usuario al que enviará mensajes:
+
+Componente chat:
+```jsx
+created() {
+    setReceiver(this.friend.name)
+}
+```
+
+chat-client.js:
+```jsx
+function setReceiver(name) {
+  receiver = name
+}
 ```
 
 ## Peer 
