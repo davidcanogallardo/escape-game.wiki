@@ -40,7 +40,6 @@ var chatUsers = {
 De esta manera cuando otro usuario quiera enviar un mensaje a un usuario consultará la variable ``chatUsers`` mediante el nombre de usuario con el que se quiere comunicar y, en el caso que el usuario esté conectado, le devolverá su id de socket para enviarle un mensaje.
 
 ```jsx
-let socketId = this.chatUsers[data.users.receiver]
 this.io.to(socketId).emit("newMessage", data)
 ```
 
