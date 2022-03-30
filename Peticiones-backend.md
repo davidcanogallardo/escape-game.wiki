@@ -50,7 +50,7 @@ Datos respuesta:
 }
 ```
 
-### 1.1.1 TODOs
+### 1.1.1. TODOs
 
 - [x] Logarte con tu nombre de usuario
 
@@ -80,7 +80,7 @@ Datos respuesta:
 }
 ```
 
-### 1.2.1 TODOs
+### 1.2.1. TODOs
 
 - [ ] Validar mail al registrarse
 - [ ] Comprobar que el usuario no esté cogido ya
@@ -143,7 +143,7 @@ Datos respuesta:
 }
 ```
 
-### 2.2.1 TODOs
+### 2.2.1. TODOs
 
 - [ ] Cambiar el nombre de la función del frontend de friendRequest() a handleRequest()
 - [ ] Comprobar que el usuario exista
@@ -171,7 +171,7 @@ Datos respuesta:
 }
 ```
 
-### 2.3.1 TODOs
+### 2.3.1. TODOs
 
 - [ ] Pensar cosas que le falten a la petición
 
@@ -194,7 +194,7 @@ Datos respuesta:
 }
 ```
 
-### 2.4.1 TODOs
+### 2.4.1. TODOs
 
 - [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
@@ -220,7 +220,7 @@ Datos respuesta:
 }
 ```
 
-### 2.5.1 TODOs
+### 2.5.1. TODOs
 
 - [ ] Comprobar se haya enviado una foto de perfil válida (en el backend)
 
@@ -302,7 +302,7 @@ Datos Respuesta:
 
 ```
 
-### 2.8.1 TODOs
+### 2.8.1. TODOs
 
 - [x] Cambiar la ruta de api a /api/user/friend-list
 - [x] Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
@@ -355,7 +355,7 @@ hard: {}, //lo mismo que arriba
 }
 ```
 
-### 3.1.1 TODOs
+### 3.1.1. TODOs
 
 - [ ] Pensar cosas que le falten a la petición
 
@@ -395,6 +395,6 @@ Datos respuesta:
 ]
 ```
 
-### 3.2.1 TODOs
+### 3.2.1. TODOs
 
 - [x] Posibilidad de hacer que devuelva todos los datos del mapa no solo el id?
