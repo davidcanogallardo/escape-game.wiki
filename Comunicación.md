@@ -1,5 +1,21 @@
 
 ## Chat
+### Conectar usuario al servidor (cliente)
+Para informar al servidor de Node que un usuario se ha conectado y puede recibir mensajes se llama a la función ``connect()`` de ``chat-client.js`` haciendo un emit "chatUserConnect" enviandoe l nombre de usuario:
+```jsx
+function connect() {
+  console.log("conectado a socket server");
+  console.log("socket",socket);
+  socket.connect();
+  sender = app.user.username
+  socket.emit("chatUserConnect", sender);
+}
+```
+> sender es una variable de chat-client en la que se almacena el nombre de usuario
+
+
+### Conectar usuario al servidor (servidor)
+Cuando el cliente envía el emit "chatUserConnect" se llama a la función ```connectUserToChat(username, socket)``
 
 ## Peer 
 
