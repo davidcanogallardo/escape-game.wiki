@@ -15,7 +15,34 @@ function connect() {
 
 
 ### Conectar usuario al servidor (servidor)
-Cuando el cliente envía el emit "chatUserConnect" se llama a la función ```connectUserToChat(username, socket)``
+Cuando el cliente envía el emit "chatUserConnect" se llama a la función ``connectUserToChat(username, socket)``. 
+
+```jsx
+socket.on("chatUserConnect", (username) => {
+    this.connectUserToChat(username, socket);
+});
+```
+
+
+```jsx
+connectUserToChat(username, socket){
+    this.chatUsers[username] = socket.id
+    console.log(`New user `+ username);
+    console.log(this.chatUsers);
+}
+```
+La función ``connectUserToChat`` guardará el nombre de usuario y su id de socket (necesario para que otro usuario pueda enviarle un mensaje) en un objecto, donde la llave es el nombre de usuario y el valor su id de socket:
+```jsx
+var chatUsers = {
+    "nombre usuario":"socket id"
+}
+```
+De esta manera cuando otro usuario quiera enviar un mensaje a un usuario consultará la variable ``chatUsers`` mediante el nombre de usuario con el que se quiere comunicar y, en el caso que el usuario esté conectado, le devolverá su id de socket para enviarle un mensaje.
+
+```jsx
+let socketId = this.chatUsers[data.users.receiver]
+this.io.to(socketId).emit("newMessage", data)
+```
 
 ## Peer 
 
