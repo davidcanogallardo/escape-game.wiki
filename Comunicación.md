@@ -59,6 +59,30 @@ function setReceiver(name) {
 }
 ```
 
+Cuando el usuario quiera enviar un mensaje llamará a la función ``sendMessage(text)``. Dicha función hará un emit a "sendChatMessage" enviando la siguiente información:
+
+```jsx
+{
+    "users": {
+        sender, //Nombre de usuario del que envía el mensaje
+        receiver //Nombre de usuario del que recibirá el mensaje
+    }, 
+    "message": message 
+}
+```
+
+Cuando el emit llegue al servidor, si puede enviar el mensaje, el servidor avisará al usuario que ha hecho el emit (el que ha enviado el mensaje)  mediante un callback. Cuando el usuario reciba la respuesta añadirá el mensaje al chat.
+
+Una vez haya avisado al primer usuario el servidor hará un emit a "newMessage" dirigido al segundo usuario:
+```jsx
+if (success) {
+    let socketId = this.chatUsers[data.users.receiver]
+    this.io.to(socketId).emit("newMessage", data)
+}
+```
+
+
+
 ## Peer 
 
 ## Cola 
