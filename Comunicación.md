@@ -1,7 +1,31 @@
 
 ## Chat
+
+### Comunicación desde el frontend
+La comunicación con el servidor de Node en el frontend se hace desde el archivo ```chat-client.js``` en ```/src/js/chat-client.js``` dicho archivo tiene estos atributos:
+- sender: Usuario que envía el mensaje
+- receiver: Usuario que recibirá el mensaje
+
+Los siguiente métodos:
+- connect(): Informa al servidor que este usuario puede recibir mensajes
+- setReceiver(): Cambia el valor de receiver
+- sendMessage(text): Envía el mensaje de texto pasado por parámetro al receiver
+- append(params): //TODO
+
+Y escuchará a los siguientes emits:
+- newMessage: El usuario ha recibido un mensaje
+
+En App.js se almacenarán estas variables relacionadas con el chat:
+- friendChat
+
+
+### Comunicación desde el backend
+
+### Cómo se almacenan los chats
+
+
 ### Conectar usuario al servidor (cliente)
-Para informar al servidor de Node que un usuario se ha conectado y puede recibir mensajes se llama a la función ``connect()`` de ``chat-client.js`` haciendo un emit "chatUserConnect" enviandoe l nombre de usuario:
+Para informar al servidor de Node que un usuario se ha conectado y puede recibir mensajes se llama a la función ``connect()`` de ``chat-client.js`` haciendo un emit "chatUserConnect" enviando el nombre de usuario:
 ```jsx
 function connect() {
   console.log("conectado a socket server");
