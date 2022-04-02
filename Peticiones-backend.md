@@ -1,16 +1,16 @@
 # 1. AUTH
 ## 1.1. POST /api/login
 
-Función backend: AuthController.php@login()
+**Función backend**: AuthController.php@login()
 
-Función frontend: App.js@login()
+**Función frontend**: App.js@login()
 
 Datos petición:
 
 - email: String
 - password: String
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -56,9 +56,9 @@ Datos respuesta:
 
 ## 1.2. POST /api/register
 
-Función backend: AuthController.php@register()
+**Función backend**: AuthController.php@register()
 
-Función frontend: App.js@signup()
+**Función frontend**: App.js@signup()
 
 Datos peticion:
 
@@ -67,7 +67,7 @@ Datos peticion:
 - password: String
 - confirm_password: String
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -93,15 +93,15 @@ Funcionamiento:
 
 Cuando un usuario envía una solicitud de amistad a un usuario el backend busca el id del usuario al se quiere enviar la solicitud y si lo encuentra crear una fila friend_resquests donde **requester_id** es quien envía la solicitud y **addressee_id** es a quien va dirigida
 
-Función backend: UserController.php@sendRequest()
+**Función backend**: UserController.php@sendRequest()
 
-Función frontend: App.js@sendFriendRequest()
+**Función frontend**: App.js@sendFriendRequest()
 
 Datos peticion:
 
 - addressee_name: Nombre de usuario al que agregar
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -125,16 +125,16 @@ Funcionamiento:
 
 Si aceptas la solcitud se inserta una fila en friend_lists y se borra la fila en friend_resquests, sino solo se borra la fila en friend_resquests
 
-Función backend: UserController.php@handleFriendRequest($friend, $response)
+**Función backend**: UserController.php@handleFriendRequest($friend, $response)
 
-Función frontend: App.js@handleFriendRequest()
+**Función frontend**: App.js@handleFriendRequest()
 
 Datos peticion:
 
 - {friend}: Nombre de usuario al que aceptas/deniegas la solicitud de amistad
 - {response}: boolean | Si aceptas o deniegas la solicitud de amistad
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -148,26 +148,32 @@ Datos respuesta:
 - [ ] Cambiar el nombre de la función del frontend de friendRequest() a handleRequest()
 - [ ] Comprobar que el usuario exista
 - [ ] Comprobar que ese usuario haya enviado una solicitud al usuario que acepta / deniega
-- [x] Devolver información al frontend con $this->handleResponse) y que borre la notificación
+- [x] Devolver información al frontend con $this->handleResponse() y que borre la notificación
 
 
 ## 2.3. PUT /user/game/{level}/{time}
 
-Función backend: UserController.php@addGame($level, $time)
+**Función backend**: UserController.php@addGame($level, $time)
 
-Función frontend: App.js@addGame()
+**Función frontend**: App.js@addGame()
 
 Datos peticion:
 
 - {level}: **ID** del nivel
 - {time}: int | Tiempo en segundos
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
 	success: boolean,
 	message: String,
+	data: {
+		requests: [
+            "avgScore": int | Puntuación media en el ranking
+            "score": int | Puntuación de la partida
+        ]
+	}
 }
 ```
 
@@ -177,15 +183,15 @@ Datos respuesta:
 
 ## 2.4. PUT /user/update/photo
 
-Función backend: UserController.php@updatePhoto()
+**Función backend**: UserController.php@updatePhoto()
 
-Función frontend: App.js@updatePhoto()
+**Función frontend**: App.js@updatePhoto()
 
 Datos peticion:
 
 - photo: {currentBG: String, currentIcon: String, currentIconColor: String}
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -204,11 +210,11 @@ Funcionamiento:
 
 Devuelve los usuarios que hayan enviado una solicitud de amistad al id del usuario que hace la consulta. Mediante window.setInterval se llamada esta función cada X segundos al logarte o al recargar la página si estás logado (App.js - mounted()) para que recibir nuevas peticiones de amistad.
 
-Función backend: UserController.php@getNotificationList()
+**Función backend**: UserController.php@getNotificationList()
 
-Función frontend: App.js@getNotificationList()
+**Función frontend**: App.js@getNotificationList()
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -226,11 +232,11 @@ Datos respuesta:
 
 ## 2.6. GET /api/user/friend-list
 
-Función backend: UserController.php@getFriendList()
+**Función backend**: UserController.php@getFriendList()
 
-Función frontend: App.js@getFriendList()
+**Función frontend**: App.js@getFriendList()
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -244,14 +250,14 @@ Datos respuesta:
 
 ## 2.7. GET /api/user/userinfo/{id}
 
-Función Backend: UserController.php@getUserInfo()  
+**Función backend**: UserController.php@getUserInfo()  
 Funcion FrontEnd: App.js@getUserInfo()
 
 Datos peticion:
 
 - {id}: int | id del usuario del que quieres obtener información.
 
-Datos Respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -275,26 +281,22 @@ Datos Respuesta:
 
 ## 2.8. GET /api/user/history/
 
-Funcion backend: UserController@getGameHistory()  
-Funcion frontend:
+Funcion backend: UserController@getUserHistory()  
+Funcion frontend: App@getUserHistory()
 
-Datos Peticion:
-
-- {name}: String | Nombre del usuario que queremos obtener el historial.
-
-Datos Respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
     "success": boolean,
     "data": {
-        "requests": [
+        "history": [
             {
-                "id": int,
-                "user": int,
-                "level": int,
-                "time": int
+                "difficulty": String, //Dificultad del nivel que jugaron
+                "name": String, //Usuario con el que ha jugado
+                "score": int
             }
+            ...
         ]
     },
     "message": String
@@ -302,20 +304,45 @@ Datos Respuesta:
 
 ```
 
-### 2.8.1. TODOs
+<!-- ### 2.8.1. TODOs -->
 
-- [x] Cambiar la ruta de api a /api/user/friend-list
-- [x] Cambiar el nombre de la funcion en el backend de friendList a getFriendList o algo así
+## 2.9. PUT /user/history/{partner}/{level}/{score}
+**Funcionamiento**:
+Cuando se termina una partida y los dos jugadores están logados, el jugador iniciador, enviará un petición al servidor para añadir al historial de ambos usuarios.
 
+**Función backend**: UserController@addGame2()  
+**Función frontend**: App@updateHistory(partner, levelId, score)
+
+Datos peticion:
+- {partner}: Nombre de usuario del compañero
+- {level}: Nivel que han jugado (id)
+- {score}: Puntuación de la partida
+
+**Datos respuesta:**
+
+```jsx
+{
+    "success": boolean,
+    "data": {
+        // Devuelve la fila que se ha creado en la tabla games
+        'user': int,
+        'partner': int,
+        'level': int,
+        'score': int,
+    },
+    "message": String
+}
+
+### 2.9.1. TODOs
+<!-- TODO -->
 
 # 3. GAME 
 ## 3.1. GET /api/game/ranking
 
-Función backend: UserController.php@getRanking()
+**Función backend**: UserController.php@getRanking()
+**Función frontend**: App.js@getRankingData()
 
-Función frontend: App.js@getRankingData()
-
-Datos respuesta:
+**Datos respuesta:**
 
 ```jsx
 {
@@ -365,14 +392,14 @@ Funcionamiento:
 
 Al llamar a la función **getRandomMap()** del **Game.js** hace la petición **/api/getmaps/{diff}** al servidor y devuelve los **ids de los mapas** con la dificultad que le especifiques
 
-Función backend: GameController.php@getRandomMap()  
-Función frontend: Game.js@getRandomMap()
+**Función backend**: GameController.php@getRandomMap()  
+**Función frontend**: Game.js@getRandomMap()
 
 Datos petición:
 
 - {difficulty}: Dificultad de los mapas que deseas
 
-Datos respuesta:
+**Datos respuesta:**
 
 ```
 [
