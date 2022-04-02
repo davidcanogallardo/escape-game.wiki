@@ -332,9 +332,9 @@ Datos peticion:
     },
     "message": String
 }
+```
 
 ### 2.9.1. TODOs
-<!-- TODO -->
 
 # 3. GAME 
 ## 3.1. GET /api/game/ranking
