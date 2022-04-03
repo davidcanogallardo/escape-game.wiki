@@ -1,16 +1,54 @@
-# 0. Instalar portainer (opcional)
+# Deployment dev
+## 1. Preparar entorno
+- Clonar los repositorios de github en una carpeta
+[https://github.com/davidcanogallardo/escape-game](https://github.com/davidcanogallardo/escape-game)
+[https://github.com/davidcanogallardo/escape-game-backend](https://github.com/davidcanogallardo/escape-game-backend)
+
+- Hacer ``npm i`` en ``/escape-game``
+- Hacer ``npm i`` en ``/escape-game/server``
+- Ejecutar ``run.bat`` o ``run.sh`` (según el SO)
+
+
+## 2. Levantar servicios
+### Levantar frontend
+Meterlo en htdocs.
+
+### Levantar node
+Ejecutar ``npm start`` en ``/escape-game/server``.
+
+### Levantar backend/api
+Si vas levantar sin docker deja así el ``.env``:
+
+```jsx
+DB_HOST=127.0.0.1
+DB_USERNAME=<user de tu mysql>
+DB_PASSWORD=<pass de tu mysql>
+```
+
+> Si no usas docker necesitarás un servidor de mysql
+
+En cambio, si vas a usar docker/sail con el backend deja así el ``.env``:
+```jsx
+DB_HOST=mysql
+DB_USERNAME=sail
+DB_PASSWORD=password
+```
+
+Si falla la conexión al backend [revisa el funcionamiento del CORS con Laravel](Backend.md#CORS)
+
+# Deployment producción
+
+## 0. Instalar portainer (opcional)
 
 Instalar portainer para ver los contenedor es una interfaz gráfica: 
 
-[https://docs.portainer.io/v/ce-2.9/start/install/server/docker/linux](https://docs.portainer.io/v/ce-2.9/start/install/server/docker/linux)
+[Instalación portainer](https://docs.portainer.io/v/ce-2.9/start/install/server/docker/linux)
 
 ---
 
----
+## 1. Preparar entorno
 
-# 1. Preparar entorno
-
-Clonar los repositorios de github en una carpeta
+Clonar los repositorios de github en una carpeta:
 
 [https://github.com/davidcanogallardo/escape-game](https://github.com/davidcanogallardo/escape-game)
 
@@ -24,22 +62,23 @@ Copiar fuera de la carpeta de frontend la carpeta “server”
 
 Y crear un directorio llamado nginx para el nginx proxy manager
 
-Resultado:  
+**Resultado:**
 ![imgur](https://imgur.com/hgvwiva.png)
 
-En el front hay que cambiar las rutas del backend y del node
 
-backend en el archivo App.js:
+En el front hay que cambiar las rutas del backend y del node backend en el archivo 
+
+En App.js cambiar a ``api.nullpointer.cat``:
 
 ![Untitled](https://imgur.com/99aP285.png)
 
-node en el archivo index.html:
+En index.html cambiar a ``wss://node.nullpointer.cat``:
 
 ![Untitled](https://imgur.com/WegLacD.png)
 
-# 2. Levantar contendores
+## 2. Levantar contendores
 
-## Crear contendor del frontend:
+### Crear contendor del frontend:
 
 ```bash
 sudo docker run -d --name web -p 8080:80 --volume <frontend-dir>:/usr/local/apache2/htdocs/ httpd
@@ -49,9 +88,7 @@ Sustituyendo <frontend-dir> por el directorio donde esté el frontend
 
 ---
 
----
-
-## Crear contendor del node:
+### Crear contendor del node:
 
 Crear este dockerfile
 
@@ -84,9 +121,7 @@ docker run --name node -p 3000:8080 -d node:node
 
 ---
 
----
-
-## Crear contendor del backend:
+### Crear contendor del backend:
 
 Antes de hacer nada hay que ejecturar lo siguiente el directorio del backend:
 
@@ -95,7 +130,7 @@ composer install
 cp .env.example .env
 ```
 
-Y cambiar los parámetros del .env a:
+Dejar estas variables del ``.env`` así:
 
 ```bash
 DB_HOST=mysql
@@ -105,7 +140,7 @@ DB_PASSWORD=password
 
 Finalmente, levantar el backend con:
 
-```
+```bash
 sudo ./vendor/bin/sail up -d
 sudo ./vendor/bin/sail artisan storage:link
 sudo ./vendor/bin/sail artisan key:generate
@@ -114,11 +149,9 @@ sudo ./vendor/bin/sail artisan migrate
 
 ---
 
----
+### Crear contendor del NGINX Proxy Manager:
 
-## Crear contendor del backend:
-
-Crear docker-compose.yml
+Crear docker-compose.yml con este contenido:
 
 ```docker
 version: "3"
@@ -161,7 +194,7 @@ Resultado:
 - Node en: http://localhost:3000
 - Nginx proxy manager en: [http://localhost:81](http://localhost:81)
 
-## Configurar DNS dinámico:
+### Configurar DNS dinámico:
 
 Seguir este tuto: [https://www.youtube.com/watch?v=uhJ1zQIjujg](https://www.youtube.com/watch?v=uhJ1zQIjujg)
 
@@ -179,7 +212,7 @@ Finalmente instalar duckdns siguiendo el tutorial de su web: [https://www.duckdn
 
 ---
 
-## Configurar nginx proxy manager
+### Configurar nginx proxy manager
 
 Ahora está todo configurado para que cuando se entre a una de las 3 zonas DNS redirija a la IP del servidor el siguiente paso es crear las redirecciones en nginx proxy manager para que, por ejemplo, al ir a [www.nullpointer.cat](http://www.nullpointer.cat) lleve a la página web.
 
