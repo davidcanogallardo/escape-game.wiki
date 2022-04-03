@@ -29,7 +29,7 @@ En App.js se guarda un objeto "chat" que almacenará variables relacionadas con 
 - **currentOpenChat**: Cuando abres un chat esta variable tendrá la información del usuario del chat que has abierto
 - **chats**: Por cada usuario se guarda un array con los mensajes del chat. La llave es un nombre de usuario y el valor el array de mensajes
 - **lastMessage**: Último mensaje enviado/recibido
-- **messagesunread**: Booleano para avisar si hay mensajes sin leer, para mostrar en el home
+- **messagesunread**: Booleano para avisar si hay mensajes sin leer, para mostrar en el home  
 ![Imgur](https://imgur.com/azQlPNW.png)
 - **friendsUnread**: Array de usuarios que te han enviado mensaje para mostrar un icono de no leído.  
 ![Imgur](https://imgur.com/Iu6QPEC.png)
@@ -79,7 +79,7 @@ message: {
     time: "", //Hora en la que se ha enviado el mensaje
 }
 ```
-> Sender tendrá los valores "user" o "friend", y sirven para, al renderizar el chat, distinguir de quién es el mensaje. "user" es un mensaje tuyo y "friend" es un mensaje de la otra persona.
+> Sender tendrá los valores "user" o "friend", y sirven para, al renderizar el chat, distinguir de quién es el mensaje. "user" es un mensaje tuyo y "friend" es un mensaje de la otra persona.                            
 ![Imgur](https://imgur.com/LKDgvfx.png)
 
 #### Funcionamiento lastMessage
