@@ -31,7 +31,7 @@ En App.js se guarda un objeto "chat" que almacenará variables relacionadas con 
 - **lastMessage**: Último mensaje enviado/recibido
 - **messagesunread**: Booleano para avisar si hay mensajes sin leer, para mostrar en el home
 ![Imgur](https://imgur.com/azQlPNW.png)
-- **friendsUnread**: Array de usuarios que te han enviado mensaje para mostrar un icono de no leído.
+- **friendsUnread**: Array de usuarios que te han enviado mensaje para mostrar un icono de no leído.  
 ![Imgur](https://imgur.com/Iu6QPEC.png)
 
 
