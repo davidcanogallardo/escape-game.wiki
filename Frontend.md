@@ -1,5 +1,8 @@
 # Login
 todo
 
-# Chat
-todo
+# Navegación entre páginas
+
+# Gestión de micrófonos
+
+# 
