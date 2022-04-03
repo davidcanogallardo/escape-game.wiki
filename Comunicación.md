@@ -1,31 +1,150 @@
 
 ## Chat
-
 ### Comunicación desde el frontend
 La comunicación con el servidor de Node en el frontend se hace desde el archivo ```chat-client.js``` en ```/src/js/chat-client.js``` dicho archivo tiene estos atributos:
-- sender: Usuario que envía el mensaje
-- receiver: Usuario que recibirá el mensaje
+- **sender**: Usuario que envía el mensaje
+- **receiver**: Usuario que recibirá el mensaje
 
 Los siguiente métodos:
-- connect(): Informa al servidor que este usuario puede recibir mensajes
-- setReceiver(): Cambia el valor de receiver
-- sendMessage(text): Envía el mensaje de texto pasado por parámetro al receiver
-- append(params): //TODO
+- **connect()**: Informa al servidor que este usuario puede recibir mensajes
+- **setReceiver()**: Cambia el valor de receiver
+- **sendMessage(text)**: Envía el mensaje de texto pasado por parámetro al receiver
+- **append(params)**: Cambia el valor de lastMessage por el que pasa por parámetro
 
 Y escuchará a los siguientes emits:
-- newMessage: El usuario ha recibido un mensaje
+- **newMessage**: El usuario ha recibido un mensaje
+El emit devuelve lo siguiente:
+```jsx
+data = {
+    message: "", //Mensaje recibido,
+    users: {
+        receiver: "", //Usuario que va a recibir el mensaje
+        sender: "" //Usuario que ha enviado el mensaje
+    }
+}
+```
 
-En App.js se almacenarán estas variables relacionadas con el chat:
-- friendChat
+
+En App.js se guarda un objeto "chat" que almacenará variables relacionadas con el chat:
+- **currentOpenChat**: Cuando abres un chat esta variable tendrá la información del usuario del chat que has abierto
+- **chats**: Por cada usuario se guarda un array con los mensajes del chat. La llave es un nombre de usuario y el valor el array de mensajes
+- **lastMessage**: Último mensaje enviado/recibido
+- **messagesunread**: Booleano para avisar si hay mensajes sin leer, para mostrar en el home
+![Imgur](https://imgur.com/azQlPNW.png)
+- **friendsUnread**: Array de usuarios que te han enviado mensaje para mostrar un icono de no leído.
+![Imgur](https://imgur.com/Iu6QPEC.png)
 
 
 ### Comunicación desde el backend
+El backend escucha los siguientes emits:
+- **chatUserConnect**: Cuando un usuario inicia sesión envía este emit para avisar al servidor que puede recibir mensajes. En el servidor se almacena un objeto donde la llave es el nombre de usuario y el id de socket es el valor.
+```jsx
+let chatUsers = {
+    username1: socketId
+    username2: socketId
+    username3: socketId
+}
+```
+
+Al emit se envía:
+```jsx
+username: "" //Nombre de usuario 
+```
+
+- **sendChatMessage**: Cuando un usuario envía un mensaje hace este emit enviando el nombre de usuario, luego el servidor busca el **socketId** en ``chatUsers``` para poder enviarle el mensaje.
+```jsx
+this.io.to(socketId).emit("newMessage", data)
+```
+
+Al emit se envía:
+```jsx
+{
+    "users": {
+        sender, //Nombre de usuario del que envía el mensaje
+        receiver //Nombre de usuario del que recibirá el mensaje
+    }, 
+    "message": message //Mensaje que quiere enviar
+}
+```
+
+> Cada usuario conectado al servidor de socket tiene un Id que permite que le envíes emits a ese usuario es específico.
 
 ### Cómo se almacenan los chats
+#### Formato de un mensaje
+Cada mensaje es un objeto con los siguientes valores:
+```jsx
+message: {
+    message: "", 
+    sender: "", //Quien ha enviado el mensaje
+    time: "", //Hora en la que se ha enviado el mensaje
+}
+```
+> Sender tendrá los valores "user" o "friend", y sirven para, al renderizar el chat, distinguir de quién es el mensaje. "user" es un mensaje tuyo y "friend" es un mensaje de la otra persona.
+![Imgur](https://imgur.com/LKDgvfx.png)
+
+#### Funcionamiento lastMessage
+lastMessage es una variable que sirve para actualizar el chat cuando se envía/recibe un mensaje. El componente de chat genera el chat a partir de ``chat.chats[usuario]`` si esta variable se actualiza (por ejemplo, llega un mensaje nuevo) el chat no volverá a actualizarse hasta que vuelvas a renderizar el componente, por eso se pasa esta variable al chat al renderizarlo:
+```html
+<chat 
+    v-if="modalOpen == 'chat'" 
+    v-on:open-modal="modalOpen = $event"
+    :friend="chat.currentOpenChat"
+    :user="user.username"
+    :lastmessage="chat.lastMessage"> <!-- se envía el último mensaje -->
+</chat>
+```
+Y, dentro del componente, cuando la variable se actualiza se añade el mensaje de chat: 
+```jsx
+watch: {
+    lastmessage: function (newM, old) {
+        console.log("watcher last")
+        this.messages.push(newM);
+    }
+},
+```
+
+#### Recibir un mensaje
+Cada vez que se recibe un mensaje (emit newMessage en chat-client.js) si el que ha enviado el mensaje no está en la lista de chats se crea un array vacío:
+```jsx
+if (!app.chat.chats[data.users.sender]) {
+  app.chat.chats[data.users.sender] = []
+}
+```
+
+Luego se añade el mensaje al chat:
+```jsx
+app.chat.chats[data.users.sender].push(data2)
+```
+
+Y se actualiza el newMessage llamando a la función append:
+```jsx
+append(data2)
+
+function append(params) {
+  app.chat.lastMessage = params
+}
+```
+
+
+#### Enviar un mensaje
+Cuando se envía un mensaje (emit sendChatMessage en chat-client.js@sendMessage) ese emit devolverá una respuesta, si el servidor dice que se ha podido enviar el mensaje se añade el mensaje al chat.
+
+Si el chat con ese usuario no existe, se crea:
+```jsx
+if(!app.chat.chats[receiver]) {
+    app.chat.chats[receiver] = []
+}
+```
+
+Luego se guarda el mensaje en el chat y se actualiza lastMessage:
+```jsx
+app.chat.chats[receiver].push(data)
+append(data)
+```
 
 
 ### Conectar usuario al servidor (cliente)
-Para informar al servidor de Node que un usuario se ha conectado y puede recibir mensajes se llama a la función ``connect()`` de ``chat-client.js`` haciendo un emit "chatUserConnect" enviando el nombre de usuario:
+Para informar al servidor de socket que un usuario se ha conectado y puede recibir mensajes se llama a la función ``connect()`` de ``chat-client.js`` haciendo un emit "chatUserConnect" enviando el nombre de usuario:
 ```jsx
 function connect() {
   console.log("conectado a socket server");
@@ -35,8 +154,8 @@ function connect() {
   socket.emit("chatUserConnect", sender);
 }
 ```
-> sender es una variable de chat-client en la que se almacena el nombre de usuario
 
+Cuando el usuario inicia sesión en App.js@login() se llama a connect() y cuando la página se recarga y el usuario está logado se llamada en App.js@mounted().
 
 ### Conectar usuario al servidor (servidor)
 Cuando el cliente envía el emit "chatUserConnect" se llama a la función ``connectUserToChat(username, socket)``. 
@@ -54,12 +173,8 @@ connectUserToChat(username, socket){
     console.log(this.chatUsers);
 }
 ```
-La función ``connectUserToChat`` guardará el nombre de usuario y su id de socket (necesario para que otro usuario pueda enviarle un mensaje) en un objecto, donde la llave es el nombre de usuario y el valor su id de socket:
-```jsx
-var chatUsers = {
-    "nombre usuario":"socket id"
-}
-```
+La función ``connectUserToChat`` guardará el nombre de usuario y su id de socket en el objeto ``chatUsers``.
+
 De esta manera cuando otro usuario quiera enviar un mensaje a un usuario consultará la variable ``chatUsers`` mediante el nombre de usuario con el que se quiere comunicar y, en el caso que el usuario esté conectado, le devolverá su id de socket para enviarle un mensaje.
 
 ```jsx
@@ -83,17 +198,7 @@ function setReceiver(name) {
 }
 ```
 
-Cuando el usuario quiera enviar un mensaje llamará a la función ``sendMessage(text)``. Dicha función hará un emit a "sendChatMessage" enviando la siguiente información:
-
-```jsx
-{
-    "users": {
-        sender, //Nombre de usuario del que envía el mensaje
-        receiver //Nombre de usuario del que recibirá el mensaje
-    }, 
-    "message": message 
-}
-```
+Cuando el usuario quiera enviar un mensaje llamará a la función ``sendMessage(text)``. Dicha función hará un emit a "sendChatMessage".
 
 Cuando el emit llegue al servidor, si puede enviar el mensaje, el servidor avisará al usuario que ha hecho el emit (el que ha enviado el mensaje)  mediante un callback. Cuando el usuario reciba la respuesta añadirá el mensaje al chat.
 
@@ -104,8 +209,6 @@ if (success) {
     this.io.to(socketId).emit("newMessage", data)
 }
 ```
-
-
 
 ## Peer 
 
