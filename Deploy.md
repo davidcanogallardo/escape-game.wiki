@@ -138,6 +138,13 @@ DB_USERNAME=sail
 DB_PASSWORD=password
 ```
 
+Si se utiliza una raspberry o un ordenador con procesador arm descomentar estas líneas del docker-compose.yml:
+```
+image: 'mysql/mysql-server:8.0-aarch64' 
+image: arm64v8/phpmyadmin
+```
+
+
 Finalmente, levantar el backend con:
 
 ```bash
