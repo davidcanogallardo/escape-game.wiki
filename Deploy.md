@@ -76,6 +76,8 @@ En index.html cambiar a ``wss://node.nullpointer.cat``:
 
 ![Untitled](https://imgur.com/WegLacD.png)
 
+**Si Linux se pone pesao con los permisos hay que hacer un chmod con las carpetas del proyecto.**
+
 ## 2. Levantar contendores
 
 ### Crear contendor del frontend:
