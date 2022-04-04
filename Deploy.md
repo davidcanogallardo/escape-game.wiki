@@ -108,7 +108,7 @@ RUN npm install
 # Bundle app source
 COPY . .
 
-EXPOSE 8080
+EXPOSE 3000
 CMD [ "node", "server.js" ]
 ```
 
@@ -116,7 +116,7 @@ Y luego ejecutar:
 
 ```docker
 docker build . -t node:node
-docker run --name node -p 3000:8080 -d node:node
+docker run --name node -p 3000:3000 -d node:node
 ```
 
 ---
