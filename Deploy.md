@@ -1,4 +1,10 @@
 # Deployment dev
+## 0. Requerimientos
+- Servidor web (recomiendo XAMPP)
+- PHP y composer
+- nodejs
+- docker (opcional)
+
 ## 1. Preparar entorno
 - Clonar los repositorios de github en una carpeta
 [https://github.com/davidcanogallardo/escape-game](https://github.com/davidcanogallardo/escape-game)
@@ -11,21 +17,44 @@
 
 ## 2. Levantar servicios
 ### Levantar frontend
-Meterlo en htdocs.
+Hacer una copia de ``.env.example.js`` llamada ``.env.js`` (Si no has hecho la copia antes)
+Solo hay dos variables de entorno:
+ - nodeUrl: url de tu servidor de websocket. ejemplo: ``ws://localhost:3000``
+ - apiUrl: url de tu backend. ejemplo: ``http://localhost:1111``
+
+Y luego meter la carpeta en htdocs.
+
 
 ### Levantar node
+Reemplazar la ruta del backend en el archivo ComunicacionServidor@getRandomMap por la ruta de tu backend.
+
+<!-- ```jsx -->
+this.axios.get('**ruta-api**/api/game/random-map/'+diff)
+<!-- ``` -->
+
+Ejemplo:
+
+```jsx
+getRandomMap(diff, socket, players, io) {
+    this.axios.get('http://localhost:1111/api/game/random-map/'+diff)
+    ...
+};
+```
+
 Ejecutar ``npm start`` en ``/escape-game/server``.
 
 ### Levantar backend/api
+Hacer una copia de ```.env.example``` llamada ``.env`` (Si no has hecho la copia antes)
+
 Si vas levantar sin docker deja así el ``.env``:
 
 ```jsx
 DB_HOST=127.0.0.1
-DB_USERNAME=<user de tu mysql>
-DB_PASSWORD=<pass de tu mysql>
+DB_USERNAME=<user de tu servidor de mysql>
+DB_PASSWORD=<pass de tu servidor de mysql>
 ```
 
-> Si no usas docker necesitarás un servidor de mysql
+> :warning: Si no usas docker necesitarás un servidor de mysql
 
 En cambio, si vas a usar docker/sail con el backend deja así el ``.env``:
 ```jsx
@@ -34,49 +63,85 @@ DB_USERNAME=sail
 DB_PASSWORD=password
 ```
 
-Si falla la conexión al backend [revisa el funcionamiento del CORS con Laravel](Backend.md#CORS)
+> :warning: Si falla la conexión al backend [revisa el funcionamiento del CORS con Laravel](Backend.md#CORS)
 
 # Deployment producción
 
-## 0. Instalar portainer (opcional)
-
-Instalar portainer para ver los contenedor es una interfaz gráfica: 
-
-[Instalación portainer](https://docs.portainer.io/v/ce-2.9/start/install/server/docker/linux)
+## 0. Requerimientos
+- PHP y composer
+- nodejs
+- docker
 
 ---
 
 ## 1. Preparar entorno
 
-Clonar los repositorios de github en una carpeta:
+- Clonar los repositorios de github en una carpeta:
 
-[https://github.com/davidcanogallardo/escape-game](https://github.com/davidcanogallardo/escape-game)
+  [https://github.com/davidcanogallardo/escape-game](https://github.com/davidcanogallardo/escape-game)
 
-[https://github.com/davidcanogallardo/escape-game-backend](https://github.com/davidcanogallardo/escape-game-backend)
+  [https://github.com/davidcanogallardo/escape-game-backend](https://github.com/davidcanogallardo/escape-game-backend)
 
-Como las últimas versiones no tienen el juego funcional utilizo esto:
 
-[https://drive.google.com/file/d/1FZwtR6vNAWX1n8RwTsaPQMYribsFZuCs/view?usp=sharing](https://drive.google.com/file/d/1FZwtR6vNAWX1n8RwTsaPQMYribsFZuCs/view?usp=sharing)
+- Copiar fuera de la carpeta de frontend la carpeta “server”
 
-Copiar fuera de la carpeta de frontend la carpeta “server”
-
-Y crear un directorio llamado nginx para el nginx proxy manager
+- Y crear un directorio llamado nginx para el nginx proxy manager
 
 **Resultado:**
 ![imgur](https://imgur.com/hgvwiva.png)
 
+### Frontend
+Hacer una copia de ``.env.example.js`` llamada ``.env.js``
+Solo hay dos variables de entorno:
+ - nodeUrl: url de tu servidor de websocket. ejemplo: ``ws://localhost:3000``
+ - apiUrl: url de tu backend. ejemplo: ``http://localhost:1111``
 
-En el front hay que cambiar las rutas del backend y del node backend en el archivo 
+> :warning: Estas urls se llamarán desde el cliente, por lo que en producción tienen que ser la rutas del dominio
 
-En App.js cambiar a ``api.nullpointer.cat``:
+### Node
+Reemplazar la ruta del backend en el archivo ```./node/ComunicacionServidor@getRandomMap``` por la ruta de tu backend.
 
-![Untitled](https://imgur.com/99aP285.png)
+<!-- ```jsx -->
+this.axios.get('**ruta-api**/api/game/random-map/'+diff)
+<!-- ``` -->
 
-En index.html cambiar a ``wss://node.nullpointer.cat``:
+Ejemplo:
 
-![Untitled](https://imgur.com/WegLacD.png)
+```jsx
+getRandomMap(diff, socket, players, io) {
+    this.axios.get('http://localhost:1111/api/game/random-map/'+diff)
+    ...
+};
+```
 
-**Si Linux se pone pesao con los permisos hay que hacer un chmod con las carpetas del proyecto.**
+### 1.3. Backend
+Ejecutar
+```bash
+composer install
+```
+
+Hacer una copia de ```.env.example``` llamada ``.env`` (Si no has hecho la copia antes)
+```bash
+cp .env.example .env
+```
+
+Y deja así las siguientes variables del ``.env``:
+```jsx
+DB_HOST=mysql
+DB_USERNAME=sail
+DB_PASSWORD=password
+```
+
+Si se utiliza una raspberry o un ordenador con procesador arm descomentar estas líneas del docker-compose.yml:
+```
+image: 'mysql/mysql-server:8.0-aarch64' 
+image: arm64v8/phpmyadmin
+```
+
+
+Si falla la conexión al backend [revisa el funcionamiento del CORS con Laravel](Backend.md#CORS)
+
+**Si Linux se pone pesao con los permisos hay que hacer un chmod en las carpetas del proyecto.**
 
 ## 2. Levantar contendores
 
@@ -87,6 +152,8 @@ sudo docker run -d --name web -p 8080:80 --volume <frontend-dir>:/usr/local/apac
 ```
 
 Sustituyendo <frontend-dir> por el directorio donde esté el frontend
+
+
 
 ---
 
@@ -125,29 +192,7 @@ docker run --name node -p 3000:3000 -d node:node
 
 ### Crear contendor del backend:
 
-Antes de hacer nada hay que ejecturar lo siguiente el directorio del backend:
-
-```bash
-composer install
-cp .env.example .env
-```
-
-Dejar estas variables del ``.env`` así:
-
-```bash
-DB_HOST=mysql
-DB_USERNAME=sail
-DB_PASSWORD=password
-```
-
-Si se utiliza una raspberry o un ordenador con procesador arm descomentar estas líneas del docker-compose.yml:
-```
-image: 'mysql/mysql-server:8.0-aarch64' 
-image: arm64v8/phpmyadmin
-```
-
-
-Finalmente, levantar el backend con:
+Ejecutar:
 
 ```bash
 sudo ./vendor/bin/sail up -d
