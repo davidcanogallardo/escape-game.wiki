@@ -1,5 +1,5 @@
 # Login
-todo
+//TODO
 
 # Navegación entre páginas
 Cada página es un componente. La páginas se cargan en ```./frontend/index.html```. 
@@ -49,5 +49,73 @@ currentPage: function (newPage, oldPage) {
 ```
 
 # Gestión de micrófonos
+## Funcionamiento
+Cuando se carga la página se carga el script ``./src/js/media.js`` que guarda en ``window.mic`` un array de los micrófonos del ordenador.
+
+Formato de window.mic:
+```jsx
+window.mic: [
+    {
+        label: "nombre del microfono",
+        id: "id del microfono", 
+    }
+    ...
+]
+```
+
+Se utilizará el id del micrófono para obtener el stream de audio.
+
+El id del micrófono que leerá SimplePeer está en mainMicId (en App.js).
+
+
+## Cambiar de micrófono
+El micrófono se cambia en el componente ``sound-settings.js``, cuando se selecciona un micrófono nuevo se cambia el valor de mainMicId (en App.js) se pone el id del micrófono seleccionado.
+
+```jsx
+updateMainMic(e) {
+    console.log("micro cambiado. id: " + e.target.value);
+    app.mainMicId = e.target.value
+},
+```
+
+## Micrófono por defecto
+
+### Usuario con al menos un micrófono
+Para gestionar el micrófono por defecto hay que tener en cuenta dos cosas: 
+- Si el usuario ha elegido micrófono en la página de configuración
+- Si el usuario tiene, al menos, un micrófono (en window.mic)
+
+Para poder asignar un micrófono por defecto el usuario debe tener al menos un micrófono y no haber seleccionado ningún micrófono (si no estaríamos sobreescribiendo su decisión)
+
+Estas dos cosas las compruebo en el watch de currentPage (App.js)
+
+```jsx
+if (newPage == "waiting-room") {
+    // Si el usuario no ha seleccionado un micrófono
+    if (!this.mainMicId) {
+        // Si el usuario tiene micrófonos
+        if (window.mic[0] != undefined) {
+            this.mainMicId = window.mic[0].id;
+        }
+    }
+}
+```
+
+> "waiting-room" es a la página que te manda cuando le das a jugar.
+
+### Usuario sin micrófono
+Si el usuario no tiene micrófono el valor de mainMicId será null, entonces, cuando se pide el stream de audio al usuario se comprueba si es nulo o no.
+
+```jsx
+// No tiene micrófono, envía un stream null
+if (this.mainMicId == null) {
+    window.stream = null  
+    startClientPeer(data)  
+// Si tiene micrófono coge el stream de audio
+} else {
+    startPeerStream(startClientPeer, data);
+}
+```
+
 
 # 
