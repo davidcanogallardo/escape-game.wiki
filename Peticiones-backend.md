@@ -401,7 +401,7 @@ Datos petición:
 
 **Datos respuesta:**
 
-```
+```jsx
 [
     {
         "id": 6,
@@ -425,3 +425,27 @@ Datos petición:
 ### 3.2.1. TODOs
 
 - [x] Posibilidad de hacer que devuelva todos los datos del mapa no solo el id?
+
+
+## 3.3. GET /api/getScore/{time}/{nChallanges}
+Funcionamiento:
+Cuando se termina una partida, para calcular la puntuación, se necesita el tiempo y el número de retos de la partida. Con esta información se hace una petición a esta ruta que devuelve la puntuación de la partida.
+
+**Función backend**: UserController.php@calcPoints()  
+**Función frontend**: EndGameScene.js@getServerScore()
+
+Datos petición:
+
+- {time}: Tiempo que ha durado la partida
+- {nChallanges}: Número de retos de la partida
+
+**Datos respuesta:**
+
+```jsx
+devuelve directamente la puntuación
+```
+
+Ejemplo:
+```jsx
+433.33
+```
