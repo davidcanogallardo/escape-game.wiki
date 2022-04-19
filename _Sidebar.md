@@ -1,4 +1,0 @@
-= Navigation =
-* [[Home]]
-* [[Home]]
-* [[Home]]
