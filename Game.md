@@ -59,7 +59,7 @@ challengeFilter(spawns, challenge) {
     return spawns.name == "object" && spawns.properties[0].value == this;
 }
 ```
-De la misma manera que el filtro de los jugadores, esta función recorre un array devolviendo los spawns solo de objetos y con el numero de la leyenda que le hayamos mandado. asi tendriamos almacenados en un array los spawns de todos los objetos.
+De la misma manera que el filtro de los jugadores, esta función recorre un array devolviendo los spawns solo de objetos y con el numero de la leyenda que le hayamos mandado. asi tendriamos almacenados en un array los spawns de todos los objetos filtrados por sus leyendas.
 
 Ahora teniendo los spawns de los jugadores y de los objetos crearemos una variable que contiene todos los spawns de una manera ordenada.
 
