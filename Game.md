@@ -114,7 +114,7 @@ Aqui guardaremos por separados los spawns de las mesas y los spawns de los cofre
 ``` 
 - Tipo de juego
 
- Al final almacenamos la lista de juegos que tenemos en la variable gamesList.
+ Al final almacenamos la lista de escenas que tendra el juego.
 
 ```"gamesList": this.gamesList```
 
@@ -269,7 +269,7 @@ placeItems(spawns){
 }
 ```
 
-Primero guardamos las lista de los juegos en una variable this.gamesList para usarla después. Ahora le diremos que coloque al jugador 1 y al jugador 2 en las coordenadas que hemos generado antes.
+Primero guardamos las lista de las escenas en una variable this.gamesList para usarla después. Ahora le diremos que coloque al jugador 1 y al jugador 2 en las coordenadas que hemos generado antes.
 
 ```
 //jugador 1
@@ -308,4 +308,151 @@ Con este estamos haciendo lo mismo que con el cofre solo que añadiendo sus coll
 
 ## Escenas
 
-Primero crea
+De la misma manera que generamos los spawns desde el iniciador lo haremos con las escenas con isInitiator, después deberemos crear dos variables en las que almacenarmos las escenas una para el retador y otra para el ayudante.
+
+```
+this.helper = [];
+this.challenge = []
+``` 
+
+Ahora como queremos crear 2 escenas por cada paso en la leyenda deberemos hacer un bucle con este y generar las escenas.
+
+```
+for (let i = 0; i < this.map.objects[2].objects[0].properties[0].value; i++) {
+    console.log("leyenda", this.map.objects[2].objects[0].properties);
+    this.gamesList.push(this.gamesAvailable[Math.floor(Math.random()*this.gamesAvailable.length)]);
+    this.game.scene.add(this.gamesList[i]+i+"_helper",eval("new "+this.gamesList[i]+"("+i+",'helper','"+this.diff+"')"))
+    this.game.scene.add(this.gamesList[i]+i+"_challenge",eval("new "+this.gamesList[i]+"("+i+",'challenge','"+this.diff+"')"))
+    this.loadedScenes.push(this.gamesList[i]+i+"_helper")
+    this.loadedScenes.push(this.gamesList[i]+i+"_challenge")
+}
+```
+
+Primero almacenamos el minijuego que contendra la escena eligiendolo aleatoriamente de la lista.
+
+```this.gamesList.push(this.gamesAvailable[Math.floor(Math.random()*this.gamesAvailable.length)]);```
+
+Ahora añadiremos a la lista de escenas la escena con el nombre "this.gamesList[i]" el numero de la leyenda "i" y el tipo ya sea "_helper" o _challenge", y la crearemos con un eval que generara la escena en el constructor de esta junto a la dificultad que sera this.diff.
+
+```
+this.game.scene.add(this.gamesList[i]+i+"_helper",eval("new "+this.gamesList[i]+"("+i+",'helper','"+this.diff+"')"))
+this.game.scene.add(this.gamesList[i]+i+"_challenge",eval("new "+this.gamesList[i]+"("+i+",'challenge','"+this.diff+"')"))
+```
+
+Por ultimo la guardaremos en la lista de escenas cargadas para poder eliminarlas al terminar la partida.
+```
+this.loadedScenes.push(this.gamesList[i]+i+"_helper")
+this.loadedScenes.push(this.gamesList[i]+i+"_challenge")
+```
+
+Ahora deberemos almacenar los nombres de los escenarios y hacer comprobaciones segun el tipo de minijuego.
+
+```
+for (let i = 0; i < this.map.objects[2].objects[0].properties[0].value; i++) {
+    spawns.objects.table[i].type = this.gamesList[i]
+    spawns.objects.chest[i].type = this.gamesList[i]
+    if (this.gamesList[i] == "PasswordMGScene") {
+        spawns.objects.table[i].password = this.game.scene.keys[this.gamesList[i]+i+"_challenge"].getPassword()
+        spawns.objects.chest[i].password = this.game.scene.keys[this.gamesList[i]+i+"_challenge"].getPassword()
+    }
+    
+}
+```
+
+Como vemos hacemos un bucle con e numero de la leyenda que usaremos para almacenar en cada cofre y cada mesa el tipo de minijuego en .type.
+
+```
+spawns.objects.table[i].type = this.gamesList[i]
+spawns.objects.chest[i].type = this.gamesList[i]
+```
+
+La primera comprobacion es que en caso de que el juego sea el de introducir una contraseña que se almacene la contraseña en una variable dentro del cofre o dentro de la mesa.
+
+```
+if (this.gamesList[i] == "PasswordMGScene") {
+    spawns.objects.table[i].password = this.game.scene.keys[this.gamesList[i]+i+"_challenge"].getPassword()
+    spawns.objects.chest[i].password = this.game.scene.keys[this.gamesList[i]+i+"_challenge"].getPassword()
+}
+```
+
+Ahora nos iremos a la función **placeItems** en la cual tendremos un apartado para generar las contraseñas del segundo jugador ya que este asignara la contraseña en base a la que ha generado el primer jugador.
+
+```
+//generar las escenas del segundo jugador con las contraseñas 
+for (let i = 0; i < spawns.gamesList.length; i++) {
+    if (!this.isInitiator) {
+        this.game.scene.add(spawns.gamesList[i]+i+"_helper",eval("new "+spawns.gamesList[i]+"("+i+",'helper','easy',"+JSON.stringify(spawns.objects.chest[i].password)+")"))
+        this.game.scene.add(spawns.gamesList[i]+i+"_challenge",eval("new "+spawns.gamesList[i]+"("+i+",'challenge','easy',"+JSON.stringify(spawns.objects.table[i].password)+")"))
+        this.loadedScenes.push(spawns.gamesList[i]+i+"_helper");
+        this.loadedScenes.push(spawns.gamesList[i]+i+"_challenge");
+        console.error(this.map);
+    }
+}
+```
+Esta funcion genera las escenas del segundo jugador eso lo sabemos por el !this.isInitiator, añade la escena con el mismo formato de antes, la difrenencia es que añade la contraseña en el constructor para que el constructor la asigne a la escena y que ambos jugadores tengan la misma.
+
+Por ultimo para que a la hora de interactura con un cofre y una mesa esta muestre la escena que le hemos asignado utilizaremos lo siguiente.
+
+- Cofre
+
+```
+//Cofre
+this.physics.add.overlap(player.playerCollider, this.chest, function (player, chest) {
+    if(chest.y < player.y){
+        that.player.setDepth(10);
+    } else {
+        that.player.setDepth(0);
+    }
+    if(eKey.isDown && that.canDoPuzzle){
+        that.scene.pause();
+        that.scene.launch(that.gamesList[chest.challenge-1]+(chest.challenge-1)+"_helper");
+        that.activeScene = that.gamesList[chest.challenge-1]+(chest.challenge-1)+"_helper";
+        that.buttonActive = false;
+    }
+
+    if(that.buttonActive && that.canDoPuzzle){
+        that.scene.pause();
+        that.scene.launch(that.gamesList[chest.challenge-1]+(chest.challenge-1)+"_helper");
+        that.activeScene = that.gamesList[chest.challenge-1]+(chest.challenge-1)+"_helper";
+        that.buttonActive = false;
+    }
+
+});
+```
+
+- Mesa
+
+```
+//Mesa
+this.physics.add.overlap(player.playerCollider, this.table, function (player,table) {
+    if(table.y < player.y){
+        that.player.setDepth(10);
+    } else {
+        that.player.setDepth(0);
+    }
+    if (eKey.isDown && that.canDoPuzzle) {
+        that.scene.pause();
+        that.scene.launch(that.gamesList[table.challenge-1]+(table.challenge-1)+"_challenge");
+        that.activeScene = that.gamesList[table.challenge-1]+(table.challenge-1)+"_challenge";
+        
+    }
+
+    if(that.buttonActive && that.canDoPuzzle){
+        that.scene.pause();
+        that.scene.launch(that.gamesList[table.challenge-1]+(table.challenge-1)+"_challenge");
+        that.activeScene = that.gamesList[table.challenge-1]+(table.challenge-1)+"_challenge";
+        that.buttonActive = false;
+    }
+});
+```
+
+Como vemos lo que hace cada bloque es que a la hora de interactura con una mesa o un cofre este ejecute la escena en base a la informacion del objeto con el que estemos interactuando, cogemos el challenge del objeto ya sea una mesa o un cofre y le restamos 1 para obtener la escena que tiene que ejecutar.
+
+```
+if (eKey.isDown && that.canDoPuzzle) {
+    that.scene.pause();
+    that.scene.launch(that.gamesList[table.challenge-1]+(table.challenge-1)+"_challenge");
+    that.activeScene = that.gamesList[table.challenge-1]+(table.challenge-1)+"_challenge";
+    
+}
+```
