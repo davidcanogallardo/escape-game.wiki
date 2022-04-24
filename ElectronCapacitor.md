@@ -1,3 +1,16 @@
+# Variables de entorno
+Para un deploy de prueba el archivo ``env.js`` debería ser parecido a este:
+```jsx
+const nodeUrl = "ws://localhost:3000"
+const apiUrl = "http://localhost:1111"
+```
+
+En cambio si es para "producción" para generar una apk y tal tendría que ser así:
+```jsx
+const nodeUrl = "wss://node.nullpointer.cat"
+const apiUrl = "https://api.nullpointer.cat"
+```
+
 # Aplicación en PC (Capacitor)
 Ejecutar: (solo la primera vez)
 ```bash
