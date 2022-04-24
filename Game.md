@@ -26,7 +26,7 @@ this.spawnsP2 = this.spawns.filter(this.playerFilter,2);
 
 Con esas dos lineas estamos almacenando los spawns de ambos jugadores por separado, le estamos diciendo que del array de spawns que es this.spawns filtre solo los del primer jugador y después los del segundo.
 
-Una vez tengamos los spawns de ambos jugadores como queremos que el spawn del jugador sea aleatorio entre sus posiblidades craremos un numero aleatoriamente en base a la longitud de el array de spawns.
+Una vez tengamos los spawns de ambos jugadores como queremos que el spawn del jugador sea aleatorio entre sus posiblidades craremos un numero aleatorio en base a la longitud de el array de spawns.
 
 ```this.randpos = Phaser.Math.Between(0, this.spawnsP1.length-1);```
 
