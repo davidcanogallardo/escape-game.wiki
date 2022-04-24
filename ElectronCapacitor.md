@@ -20,5 +20,55 @@ Si falla prueba a borrar la carpeta ``node_modules`` y luego ejecuta:
 npm i
 ```
 
+La configuración de Capacitor está en ``main.js``.
+
 # Aplicación en móvil (Electron)
 
+[Instala Android Studio](https://developer.android.com/studio) y crea un emulador de android.
+
+Ejecutar: (solo la primera vez)
+```bash
+mkdir www
+npm install @capacitor/core @capacitor/cli 
+npx cap init
+npm install @capacitor/android
+npx cap add android
+```
+
+Ahora copia el proyecto entero (menos la carpeta android) en wwww y ejecuta:
+```bash
+npx cap copy android
+```
+
+Cada vez que quieras actualizar la aplicación, pega en www la web actualizada y ejecuta:
+```bash
+npx cap sync android
+```
+
+si no funciona haz:
+```bash
+npx cap copy android
+```
+
+Para correr el proyecto en Android Studio ejecuta:
+```bash
+npx cap open android
+```
+
+Dale al botón de ejecutar de la barra superior:
+![img](https://imgur.com/vcd47rw.png)
+
+Si al ejecutar dar un error de "Duplicate Resources" hay que borrar el archivo 
+``android\app\src\main\assets\public\node_modules\mingo\dist\mingo.min.js.gz``
+
+Al abrir el emulador busca la aplicación escape-game en la lista de aplicaciones.
+![img](https://imgur.com/9piN9m3.png)
+
+## Exportar APK
+- Ir a **Build > Build Bundle(s) / APK (s) > Build APK(s)**
+- Cuando termine, en la esquina inferior derecha, aparecerá un menú, dale a **locate** para ver dónde se ha guardado la APK.
+
+## Icono aplicación y Splash
+El icono de aplicación y splash se guardan en ``android\app\src\main\res``. 
+
+Las imágenes ya están creadas pero no sé cómo hacer que las utilice sin pegarlas manualmente en esa carpeta, así que borra todo lo de esa carpeta y pega el contenido de [este zip](https://drive.google.com/file/d/1Vmu-ORLbKJtDggZg1Nr1mClK76rV-JCh/view?usp=sharing).
