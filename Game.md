@@ -86,7 +86,8 @@ var spawns = {
 
 Ahora veremos lo que contiene cada parte de esta variable 
 
-- Spawns de los jugadores
+- Spawns de los jugadores.
+
 En players guardaremos los spawns de ambos jugadores en p1 y p2, dentro de cada p guadaremos sus cordenadas x e y, los spawns de los jugadores los almacenamos directamente porque ya los tenemos.
 ``` 
 "players":{
@@ -100,7 +101,8 @@ En players guardaremos los spawns de ambos jugadores en p1 y p2, dentro de cada 
      }
 },
 ``` 
-- Spawns de objetos 
+- Spawns de objetos
+
 Aqui guardaremos por separados los spawns de las mesas y los spawns de los cofres, se guardaran en table y en chest.
 
 ```
@@ -142,6 +144,7 @@ this.spawnsObjects.forEach(element => {
 Ahora explicare cada parte.
 
 - Filtrar objetos por mesas y cofres
+
 Primero he filtrado los objetos por mesas y cofres en base a su numero de jugador, los objetos tienen una propiedad player que almacenan para que jugador són 1 para las mesas y 2 para los jugadores de esta manera utilizando una funcion filtro como las anteriores filtramos.
 
 ```
@@ -193,17 +196,116 @@ spawns.objects.chest.push(chest);
 ``` 
 
 
+### Enviar spawns
 
+Ahora que tenemos todos los spawns generados en la variable spawns podremos enviarlos al servidor de la siguiente manera.
 
+```socket.emit("spawns", spawns);```
 
+Esto le enviara al servidor mediante socket los spawns bajo el nombre "spawns".
 
+Ahora en el servidor le indicaremos que cuando lo reciba haga un emit de los spawns para que el segundo jugador los pueda recibir.
 
+```
+socket.on("spawns", (spawns) => {
+    console.log("spawns server");
+    socket.in(socket.room.id).emit("getSpawns",spawns);
+});
+```
 
+Ahora recibiremos los spawns desde el Main.js y los almacenaremos en el game con el nombre de objectsForGuest.
 
+```
+socket.on("getSpawns", (spawns) => {
+  //Comprobar que los cofres de la escena se han creado
+  if (this.scene.getScene("game").chest=="") {
+    this.scene.getScene("game").objectsForGuest = spawns
+  } else if(this.scene.getScene("game").chest!=""){
+    this.scene.getScene("game").placeItems(spawns)
+  }
+})
+```
 
+### Poner los objetos en el juego
 
+Para colocar los objetos en el juego tenemos la funcion placeItems esta funcion recibe por parametro los spawns y los coloca.
+```
+placeItems(spawns){
+    console.log(spawns);
+    //spawn jugadores
+    this.gamesList = spawns.gamesList;
+    this.playersGroup.children.entries[0].x = spawns.players.p1.x
+    this.playersGroup.children.entries[0].y = spawns.players.p1.y
 
+    this.playersGroup.children.entries[1].x = spawns.players.p2.x
+    this.playersGroup.children.entries[1].y = spawns.players.p2.y
 
+    //asignar los spawns de los cofres
+    for (let i = 0; i < spawns.objects.chest.length; i++) {
+        this.chest[i].x = spawns.objects.chest[i].x;
+        this.chest[i].y = spawns.objects.chest[i].y;
+        this.chest[i].challenge = spawns.objects.chest[i].challenge;
+    }
 
+    // asignar los spawns de las mesas
+    for (let i = 0; i < spawns.objects.table.length; i++) {
+        this.table[i].x = spawns.objects.table[i].x
+        this.table[i].y = spawns.objects.table[i].y
+        this.table[i].challenge = spawns.objects.table[i].challenge
+        this.tableCollider[i].x = this.table[i].x;
+        this.tableCollider[i].y = this.table[i].y;
+    }
 
+    //generar las escenas del segundo jugador con las contraseñas 
+    for (let i = 0; i < spawns.gamesList.length; i++) {
+        if (!this.isInitiator) {
+            this.game.scene.add(spawns.gamesList[i]+i+"_helper",eval("new "+spawns.gamesList[i]+"("+i+",'helper','easy',"+JSON.stringify(spawns.objects.chest[i].password)+")"))
+            this.game.scene.add(spawns.gamesList[i]+i+"_challenge",eval("new "+spawns.gamesList[i]+"("+i+",'challenge','easy',"+JSON.stringify(spawns.objects.table[i].password)+")"))
+            this.loadedScenes.push(spawns.gamesList[i]+i+"_helper");
+            this.loadedScenes.push(spawns.gamesList[i]+i+"_challenge");
+            console.error(this.map);
+        }
+    }
+}
+```
 
+Primero guardamos las lista de los juegos en una variable this.gamesList para usarla después. Ahora le diremos que coloque al jugador 1 y al jugador 2 en las coordenadas que hemos generado antes.
+
+```
+//jugador 1
+this.playersGroup.children.entries[0].x = spawns.players.p1.x
+this.playersGroup.children.entries[0].y = spawns.players.p1.y
+
+//jugador 2
+this.playersGroup.children.entries[1].x = spawns.players.p2.x
+this.playersGroup.children.entries[1].y = spawns.players.p2.y
+```
+
+Ahora colocaremos todos los cofres y todas las mesas con 2 bucles.
+
+```
+//asignar los spawns de los cofres
+for (let i = 0; i < spawns.objects.chest.length; i++) {
+    this.chest[i].x = spawns.objects.chest[i].x;
+    this.chest[i].y = spawns.objects.chest[i].y;
+    this.chest[i].challenge = spawns.objects.chest[i].challenge;
+}
+```
+Con este bucle estamos recorriendo todos los spawns del cofre y estamos creando un cofre en cada spawn y asignandole un numero de challenge al final.
+
+```
+// asignar los spawns de las mesas
+for (let i = 0; i < spawns.objects.table.length; i++) {
+    this.table[i].x = spawns.objects.table[i].x
+    this.table[i].y = spawns.objects.table[i].y
+    this.table[i].challenge = spawns.objects.table[i].challenge
+    this.tableCollider[i].x = this.table[i].x;
+    this.tableCollider[i].y = this.table[i].y;
+}
+```
+
+Con este estamos haciendo lo mismo que con el cofre solo que añadiendo sus collider al final.
+
+## Escenas
+
+Primero crea
