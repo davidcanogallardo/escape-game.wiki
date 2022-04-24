@@ -11,6 +11,9 @@ const nodeUrl = "wss://node.nullpointer.cat"
 const apiUrl = "https://api.nullpointer.cat"
 ```
 
+# Problemas
+El instalador para pc y android ocupa mucho espacio porque la carpeta node_modules ocupa mucho porque se copian los paquetes de capacitor/electron que ocupan mucho, habría que hacer que no se copien esos paquetes.
+
 # Aplicación en PC (Capacitor)
 Ejecutar: (solo la primera vez)
 ```bash
