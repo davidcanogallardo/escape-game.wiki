@@ -189,8 +189,36 @@ function startTestMic() {
 ```
 
 ### Para enviar a través de SimplePeer
-Una vez ambos jugadores están en una sala, el servidor de node hará un emit llamado "matchFound",
+Una vez ambos jugadores están en una sala, el servidor de node hará un emit llamado "matchFound", el siguiente paso sería conectar a los Peers, pero antes necesitamos su stream de audio, por que se llamará a la función ``startPeerStream()`` a esta función le pasaremos la función de callback que se ejecutará después de obtener el stream de audio y data que es la información que ha devuelto el servidor de node y necesitaremos después.
 
+App.js
+```jsx
+socket.on("matchFound", function (data) {
+// No tiene micrófono, envía un stream null
+  if (app.mainMicId == null) {
+    window.stream = null  
+    startClientPeer(data)  
+  // Si tiene micrófono coge el stream de audio
+  } else {
+    startPeerStream(startClientPeer, data);
+  }
+});
+```
+
+Media.js
+```jsx
+function startPeerStream(callback, data) {
+	var micID = window.mic[0].id;
+	
+	var constraintMic = {
+		deviceId: { exact: micID },
+	};
+
+	startStream(callback, constraintMic, false, data)
+}
+```
+
+La función llamará a ``startStream`` y cuando tenga el stream de audio llamará al callback.
 
 
  
