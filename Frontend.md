@@ -116,6 +116,51 @@ if (this.mainMicId == null) {
     startPeerStream(startClientPeer, data);
 }
 ```
-## Utilizar micrófono
+## Obtener stream de audio
+Para obtener el stream de audio se utiliza la función ``startStream()`` en "/src/js/media.js" 
+Que tiene estos parámetros:
+- callback: Función de callback
+- constraintMic
+- constraintCam
+- data: para simplepeer
 
-# 
+Qué es una función de callback?  
+En JavaScript se puede pasar por parámetro una función y ejecutarla en cualquier momento, esto es útil para funciones asíncronas donde queremos que se ejecute cuando termine la función asíncrona, por ejemplo, queremos que después de obtener el stream de audio se ejecute el código para establecer una conexión por Peer enviando el stream de audio.
+
+constraintMic y constraintCam tienen esta estructura:
+```jsx
+{
+	deviceId: { 
+		exact: **micID o camID**
+	},
+};
+```
+Estas variables las utilizará getusermedia para obtener el stream del ID del micrófono y/o cámara proporcionados.
+```jsx
+getusermedia(
+	{
+		video: constraintCam,
+		audio: constraintMic
+	},
+	function (err, stream) {
+		if (err) {
+			console.log(err);
+		} else {
+			window.stream = stream;
+		}
+
+	}
+);
+```
+
+### Para probar micrófono
+Para obtener el stream de audio para probar el micrófono (que lo que escucha el micrófono suene por tus altavoces) se llama a la función ``testMic(micID)`` en "/src/js/media.js" (esta función se llama desde el componente de settings de audio). Dicha función crea un constraint de micrófono con el id pasado por parámetro y llama a startStream pasándole como función de callback ``startTestMic()``.
+
+startTestMic()
+
+
+### Para enviar a través de SimplePeer
+
+
+
+ 
