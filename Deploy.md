@@ -10,61 +10,79 @@
 [https://github.com/davidcanogallardo/escape-game](https://github.com/davidcanogallardo/escape-game)
 [https://github.com/davidcanogallardo/escape-game-backend](https://github.com/davidcanogallardo/escape-game-backend)
 
+### Frontend y node
 - Hacer ``npm i`` en ``/escape-game``
 - Hacer ``npm i`` en ``/escape-game/server``
-- Ejecutar ``run.bat`` o ``run.sh`` (según el SO)
+- Hacer una copia de ``.env.example.js`` llamada ``.env.js`` (Si no has hecho la copia antes)
+  Solo hay dos variables de entorno:
+   - nodeUrl: url de tu servidor de websocket. ejemplo: ``ws://localhost:3000``
+   - apiUrl: url de tu backend. ejemplo: ``http://localhost:1111``
 
+- Meter la carpeta en htdocs
 
-## 2. Levantar servicios
-### Levantar frontend
-Hacer una copia de ``.env.example.js`` llamada ``.env.js`` (Si no has hecho la copia antes)
-Solo hay dos variables de entorno:
- - nodeUrl: url de tu servidor de websocket. ejemplo: ``ws://localhost:3000``
- - apiUrl: url de tu backend. ejemplo: ``http://localhost:1111``
-
-Y luego meter la carpeta en htdocs.
-
-
-### Levantar node
-Reemplazar la ruta del backend en el archivo ComunicacionServidor@getRandomMap por la ruta de tu backend.
-
-<!-- ```jsx -->
-this.axios.get('**ruta-api**/api/game/random-map/'+diff)
-<!-- ``` -->
-
-Ejemplo:
-
-```jsx
-getRandomMap(diff, socket, players, io) {
+- Reemplazar la ruta del backend en el archivo ComunicacionServidor@getRandomMap por la ruta de tu backend  
+  this.axios.get('**ruta-api**/api/game/random-map/'+diff)
+  ```jsx
+  getRandomMap(diff, socket, players, io) {
     this.axios.get('http://localhost:1111/api/game/random-map/'+diff)
     ...
-};
+  };
+  ```
+
+### Backend
+- Ejecutar ``run.bat`` o ``run.sh`` (según el SO)
+- Ejecutar ``composer instal``
+
+- Hacer una copia de ```.env.example``` llamada ``.env`` (Si no has hecho la copia antes)  
+	Si vas levantar sin docker deja así el ``.env``:
+
+	```jsx
+	DB_HOST=127.0.0.1
+	DB_USERNAME=<user de tu servidor de mysql>
+	DB_PASSWORD=<pass de tu servidor de mysql>
+	```
+
+	> :warning: Si no usas docker necesitarás un servidor de mysql
+
+	En cambio, si vas a usar docker/sail con el backend deja así el ``.env``:
+	```jsx
+	DB_HOST=mysql
+	DB_USERNAME=sail
+	DB_PASSWORD=password
+	```
+- Ejecutar (con Docker):
+```bash
+sudo ./vendor/bin/sail up -d
+sudo ./vendor/bin/sail artisan storage:link
+sudo ./vendor/bin/sail artisan key:generate
+sudo ./vendor/bin/sail artisan migrate
+sudo ./vendor/bin/sail artisan db:seed --class=LevelsSeeder
 ```
 
-Ejecutar ``npm start`` en ``/escape-game/server``.
+- O ejecutar (sin docker):
+```bash
+php artisan storage:link
+php artisan key:generate
+php artisan migrate
+php db:seed --class=LevelsSeeder
 
-### Levantar backend/api
-Hacer una copia de ```.env.example``` llamada ``.env`` (Si no has hecho la copia antes)
-
-Si vas levantar sin docker deja así el ``.env``:
-
-```jsx
-DB_HOST=127.0.0.1
-DB_USERNAME=<user de tu servidor de mysql>
-DB_PASSWORD=<pass de tu servidor de mysql>
-```
-
-> :warning: Si no usas docker necesitarás un servidor de mysql
-
-En cambio, si vas a usar docker/sail con el backend deja así el ``.env``:
-```jsx
-DB_HOST=mysql
-DB_USERNAME=sail
-DB_PASSWORD=password
 ```
 
 > :warning: Si falla la conexión al backend [revisa el funcionamiento del CORS con Laravel](Backend.md#CORS)
 
+
+## 2. Levantar servicios
+### Levantar frontend
+Encender el xampp
+
+### Levantar node
+Ejecutar ``npm start`` en ``/escape-game/server``.
+
+### Levantar backend/api
+Ejecutar:
+```bash
+php artisan serve --port=1111
+```
 # Deployment producción
 
 ## 0. Requerimientos
@@ -138,10 +156,20 @@ image: 'mysql/mysql-server:8.0-aarch64'
 image: arm64v8/phpmyadmin
 ```
 
+Finalmente ejecutar:
+```bash
+sudo ./vendor/bin/sail up -d
+sudo ./vendor/bin/sail artisan storage:link
+sudo ./vendor/bin/sail artisan key:generate
+sudo ./vendor/bin/sail artisan migrate
+sudo ./vendor/bin/sail artisan db:seed --class=LevelsSeeder
+```
+
+> ⚠️ El storage:link suele fallar por permisos, si falla hay que hacer un chmod a la carpeta del backend
 
 Si falla la conexión al backend [revisa el funcionamiento del CORS con Laravel](Backend.md#CORS)
 
-**Si Linux se pone pesao con los permisos hay que hacer un chmod en las carpetas del proyecto.**
+
 
 ## 2. Levantar contendores
 
