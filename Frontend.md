@@ -156,10 +156,40 @@ getusermedia(
 ### Para probar micrófono
 Para obtener el stream de audio para probar el micrófono (que lo que escucha el micrófono suene por tus altavoces) se llama a la función ``testMic(micID)`` en "/src/js/media.js" (esta función se llama desde el componente de settings de audio). Dicha función crea un constraint de micrófono con el id pasado por parámetro y llama a startStream pasándole como función de callback ``startTestMic()``.
 
-Si el micrófono ya se está utilizando, en startMic() s
+En startMic() se comprueba si se está utilizando el micrófono, si no se está usando se cambia la fuente de audio de la etiqueta audio del componente de settings de audio y hace que se reproduzca el audio del micrófono, sino se quita el stream de audio de la etiqueta de audio.
+```jsx
 
+function startTestMic() {
+	micButton = document.getElementById("micTest");
+	if (micStarted) {
+		console.log("turining OFF mic");
+		micButton.innerHTML = "TEST MICROPHONE";
+		if (audio) {
+			//El que envia el audio
+			window.stream.getAudioTracks().forEach(track => track.stop());
+			window.stream = null;
+			//el que recibe el audio
+			audio.pause();
+			audio.currentTime = 0;
+			audio.srcObject = null;
+			audio.reneg = false;
+		}
+	} else {
+		audio = document.createElement('audio');
+		console.log("turning ON mic");
+		micButton.innerHTML = "STOP TEST";
+		audio.controls = true;
+		audio.autoplay = true;
+		audio.srcObject = window.stream;
+		video.srcObject = window.stream;
+
+	}
+	micStarted = !micStarted;
+}
+```
 
 ### Para enviar a través de SimplePeer
+Una vez ambos jugadores están en una sala, el servidor de node hará un emit llamado "matchFound",
 
 
 
