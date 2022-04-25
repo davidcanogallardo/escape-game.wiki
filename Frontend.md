@@ -156,7 +156,7 @@ getusermedia(
 ### Para probar micrófono
 Para obtener el stream de audio para probar el micrófono (que lo que escucha el micrófono suene por tus altavoces) se llama a la función ``testMic(micID)`` en "/src/js/media.js" (esta función se llama desde el componente de settings de audio). Dicha función crea un constraint de micrófono con el id pasado por parámetro y llama a startStream pasándole como función de callback ``startTestMic()``.
 
-startTestMic()
+Si el micrófono ya se está utilizando, en startMic() s
 
 
 ### Para enviar a través de SimplePeer
