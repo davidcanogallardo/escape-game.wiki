@@ -48,7 +48,7 @@ currentPage: function (newPage, oldPage) {
 
 ```
 
-# Gestión de micrófonos
+# Gestión de micrófonos (Media Devices)
 ## Funcionamiento
 Cuando se carga la página se carga el script ``./src/js/media.js`` que guarda en ``window.mic`` un array de los micrófonos del ordenador.
 
@@ -67,8 +67,8 @@ Se utilizará el id del micrófono para obtener el stream de audio.
 
 El id del micrófono que leerá SimplePeer está en mainMicId (en App.js).
 
-
-## Cambiar de micrófono
+## Gestión
+### Cambiar de micrófono
 El micrófono se cambia en el componente ``sound-settings.js``, cuando se selecciona un micrófono nuevo se cambia el valor de mainMicId (en App.js) se pone el id del micrófono seleccionado.
 
 ```jsx
@@ -78,9 +78,9 @@ updateMainMic(e) {
 },
 ```
 
-## Micrófono por defecto
+### Micrófono por defecto
 
-### Usuario con al menos un micrófono
+#### Usuario con al menos un micrófono
 Para gestionar el micrófono por defecto hay que tener en cuenta dos cosas: 
 - Si el usuario ha elegido micrófono en la página de configuración
 - Si el usuario tiene, al menos, un micrófono (en window.mic)
@@ -103,7 +103,7 @@ if (newPage == "waiting-room") {
 Cuando el valor de ``currentPage`` cambia a "waiting-room" se ejecuta el código de arriba.
 > "waiting-room" es a la página que te manda cuando le das al botón jugar.
 
-### Usuario sin micrófono
+#### Usuario sin micrófono
 Si el usuario no tiene micrófono el valor de mainMicId será null, entonces, cuando se pide el stream de audio al usuario se comprueba si es nulo o no.
 
 ```jsx
@@ -116,6 +116,6 @@ if (this.mainMicId == null) {
     startPeerStream(startClientPeer, data);
 }
 ```
-
+## Utilizar micrófono
 
 # 
