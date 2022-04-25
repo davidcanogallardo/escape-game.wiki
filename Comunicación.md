@@ -211,8 +211,10 @@ if (success) {
 ```
 
 ## Peer 
-[Una vez tenemos el stream de audio](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#para-enviar-a-trav%C3%A9s-de-simplepeer) nos situamos en App.js@startClientPeer() aquí se creará un peer con el stream de audio (guardado en window.stream) y dependiendo de si el jugador es iniciador o no se creará un peer iniciador o no.
+[Una vez tenemos el stream de audio](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#para-enviar-a-trav%C3%A9s-de-simplepeer) nos situamos en App.js@startClientPeer() donde se iterarán los jugadores que están en data y se creerá un peer como iniciador o no dependiendo si el jugador es iniciador o no.
 ```jsx
+let players = data[0];
+players.forEach((player) => {
 //Peer iniciador
 if (socket.id == player.id && player.initiator) {
   peer = new Peer({
@@ -236,7 +238,9 @@ if (socket.id == player.id && player.initiator) {
   guestPeerClient.connection();
   window.guest = guestPeerClient;
 }
+});
 ```
+> ⚠️ En este código solo se creará un Peer
 
 Con el peer creado se hará una instancia de PeerClient pasándole:
 - El peer
