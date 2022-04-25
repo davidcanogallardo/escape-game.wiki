@@ -211,6 +211,44 @@ if (success) {
 ```
 
 ## Peer 
+[Una vez tenemos el stream de audio](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#para-enviar-a-trav%C3%A9s-de-simplepeer) nos situamos en App.js@startClientPeer() aquí se creará un peer con el stream de audio (guardado en window.stream) y dependiendo de si el jugador es iniciador o no se creará un peer iniciador o no.
+```jsx
+//Peer iniciador
+if (socket.id == player.id && player.initiator) {
+  peer = new Peer({
+	initiator: true,
+	trickle: false,
+	stream: window.stream,
+	config: { iceServers: [{urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject",},{urls: "turn:openrelay.metered.ca:443",username: "openrelayproject",credential: "openrelayproject",}] },
+  });
+  peerClient = new PeerClient(peer, true, socket);
+  peerClient.connection();
+  window.peer = peerClient;
+//Peer no iniciador
+} else {
+  guestPeer = new Peer({
+	initiator: false,
+	trickle: false,
+	stream: window.stream,
+	config: { iceServers: [{urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject",},{urls: "turn:openrelay.metered.ca:443",username: "openrelayproject",credential: "openrelayproject",}] },
+  });
+  guestPeerClient = new PeerClient(guestPeer, false, socket);
+  guestPeerClient.connection();
+  window.guest = guestPeerClient;
+}
+```
+
+Con el peer creado se hará una instancia de PeerClient pasándole:
+- El peer
+- Si es iniciador o no
+- El socket
+
+```jsx
+//Iniciador
+peerClient = new PeerClient(peer, true, socket);
+//No iniciador
+guestPeerClient = new PeerClient(guestPeer, false, socket);
+```
 
 ## Cola 
 Para iniciar el proceso de cola, el jugador tiene que buscar partida, cuando le da a buscar partida emite un evento al servidor para poner al jugador en cola.
