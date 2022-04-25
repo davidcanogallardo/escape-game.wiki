@@ -100,8 +100,8 @@ if (newPage == "waiting-room") {
     }
 }
 ```
-
-> "waiting-room" es a la página que te manda cuando le das a jugar.
+Cuando el valor de ``currentPage`` cambia a "waiting-room" se ejecuta el código de arriba.
+> "waiting-room" es a la página que te manda cuando le das al botón jugar.
 
 ### Usuario sin micrófono
 Si el usuario no tiene micrófono el valor de mainMicId será null, entonces, cuando se pide el stream de audio al usuario se comprueba si es nulo o no.
