@@ -163,7 +163,7 @@ getusermedia(
 ```
 
 ### Para probar micrófono
-Para obtener el stream de audio para probar el micrófono (que lo que escucha el micrófono suene por tus altavoces) se llama a la función ``testMic(micID)`` en "/src/js/media.js" (esta función se llama desde el componente de settings de audio). Dicha función crea un constraint de micrófono con el id pasado por parámetro y llama a [startStream](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#obtener-stream-de-audio=) pasándole como función de callback ``startTestMic()``.
+Para obtener el stream de audio para probar el micrófono (que lo que escucha el micrófono suene por tus altavoces) se llama a la función ``testMic(micID)`` en "/src/js/media.js" (esta función se llama desde el componente de settings de audio). Dicha función crea un constraint de micrófono con el id pasado por parámetro y llama a [startStream](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#obtener-stream-de-audio) pasándole como función de callback ``startTestMic()``.
 
 En startMic() se comprueba si se está utilizando el micrófono, si no se está usando se cambia la fuente de audio de la etiqueta audio del componente de settings de audio y hace que se reproduzca el audio del micrófono, sino se quita el stream de audio de la etiqueta de audio.
 ```jsx
@@ -229,7 +229,7 @@ function startPeerStream(callback, data) {
 }
 ```
 
-La función llamará a [startStream](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#obtener-stream-de-audio=) y cuando tenga el stream de audio llamará al callback.
+La función llamará a [startStream](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#obtener-stream-de-audio) y cuando tenga el stream de audio llamará al callback.
 
 
  
