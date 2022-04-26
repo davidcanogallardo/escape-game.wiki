@@ -198,7 +198,7 @@ function startTestMic() {
 ```
 
 ### Para enviar a traves de SimplePeer
-[Una vez ambos jugadores están en una sala](Comunicaci%C3%B3n.md#cola), el servidor de node hará un emit llamado ``matchFound``. Al recibir el emit los usuarios debería iniciar el peer, pero antes necesitan el stream de audio, por lo tanto se llama a ``startPeerStream()`` ([dependiendo de si ha elegido un micrófono](Frontend.md#cambiar-microfono) o la web [ha elegido uno por defecto](Frontend.md#microfono-por-defecto)). A esta función le pasaremos la función de callback que se ejecutará después de obtener el stream de audio y data que es la información que ha devuelto el servidor de node y necesitaremos después.
+[Una vez ambos jugadores están en una sala](https://github.com/davidcanogallardo/escape-game/wiki/Comunicaci%C3%B3n#cola), el servidor de node hará un emit llamado ``matchFound``. Al recibir el emit los usuarios debería iniciar el peer, pero antes necesitan el stream de audio, por lo tanto se llama a ``startPeerStream()`` ([dependiendo de si ha elegido un micrófono](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#cambiar-microfono) o la web [ha elegido uno por defecto](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#microfono-por-defecto). A esta función le pasaremos la función de callback que se ejecutará después de obtener el stream de audio y data que es la información que ha devuelto el servidor de node y necesitaremos después.
 
 App.js
 ```jsx
@@ -214,7 +214,7 @@ socket.on("matchFound", function (data) {
 });
 ```
 
-> En el else, startClientPeer es la [función de callback](Frontend.md#que-es-una-funcion-de-callback) y data es lo que ha devuelto el socket y necesitaremos en al función de callback.
+> En el else, startClientPeer es la [función de callback](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#que-es-una-funcion-de-callback=) y data es lo que ha devuelto el socket y necesitaremos en al función de callback.
 
 Media.js
 ```jsx
