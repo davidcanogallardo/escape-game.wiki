@@ -197,7 +197,7 @@ function startTestMic() {
 ```
 
 ### Para enviar a través de SimplePeer
-Una vez ambos jugadores están en una sala, el servidor de node hará un emit llamado "matchFound", el siguiente paso sería conectar a los Peers, pero antes necesitamos su stream de audio, por que se llamará a la función ``startPeerStream()`` a esta función le pasaremos la función de callback que se ejecutará después de obtener el stream de audio y data que es la información que ha devuelto el servidor de node y necesitaremos después.
+[Una vez ambos jugadores están en una sala](https://github.com/davidcanogallardo/escape-game/wiki/Comunicaci%C3%B3n#cola=), el servidor de node hará un emit llamado "matchFound", el siguiente paso sería conectar a los Peers, pero antes necesitamos su stream de audio, por que se llamará a la función ``startPeerStream()`` a esta función le pasaremos la función de callback que se ejecutará después de obtener el stream de audio y data que es la información que ha devuelto el servidor de node y necesitaremos después.
 
 App.js
 ```jsx
