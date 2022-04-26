@@ -214,7 +214,7 @@ socket.on("matchFound", function (data) {
 });
 ```
 
-> En el else, startClientPeer es la [función de callback](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#que-es-una-funcion-de-callback=) y data es lo que ha devuelto el socket y necesitaremos en al función de callback.
+> En el else, startClientPeer es la [función de callback](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#que-es-una-funcion-de-callback) y data es lo que ha devuelto el socket y necesitaremos en al función de callback.
 
 Media.js
 ```jsx
