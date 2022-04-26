@@ -90,18 +90,26 @@ Para poder asignar un micrófono por defecto el usuario debe tener al menos un m
 Estas dos cosas las compruebo en el watch de currentPage (App.js)
 
 ```jsx
-if (newPage == "waiting-room") {
-    // Si el usuario no ha seleccionado un micrófono
-    if (!this.mainMicId) {
-        // Si el usuario tiene micrófonos
-        if (window.mic[0] != undefined) {
-            this.mainMicId = window.mic[0].id;
-        }
-    }
+if (newPage == "select-solo-duo") {
+	// Si el usuario no ha seleccionado un micrófono
+	if (this.mainMicId==null) {
+		console.error("mainmicid null");
+		// Si el usuario tiene al menos un micrófono
+		if (window?.mic[0] != undefined) {
+			this.mainMicId = window.mic[0].id;
+			console.error("mic defualt"+this.mainMicId);
+		} else {
+		  console.error("no tiene microfonos");
+		}
+	} else {
+	  console.error("el usuario ha elegido un mic");
+	}
 }
 ```
-Cuando el valor de ``currentPage`` cambia a "waiting-room" se ejecuta el código de arriba.
-> "waiting-room" es a la página que te manda cuando le das al botón jugar.
+Cuando el valor de ``currentPage`` cambia a "select-solo-duo" se ejecuta el código de arriba.
+> "select-solo-duo" es a la página que te manda cuando le das al botón jugar.
+
+Entonces, antes de que el usuario cree el peer, pedirá stream de audio con el id que tiene en ``mainMicId``.
 
 #### Usuario sin micrófono
 Si el usuario no tiene micrófono el valor de mainMicId será null, entonces, cuando se pide el stream de audio al usuario se comprueba si es nulo o no.
