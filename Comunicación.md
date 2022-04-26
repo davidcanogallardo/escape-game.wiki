@@ -211,7 +211,7 @@ if (success) {
 ```
 
 ## Peer 
-[Una vez tenemos el stream de audio](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#para-enviar-a-trav%C3%A9s-de-simplepeer) nos situamos en App.js@startClientPeer() donde se iterarán los jugadores que están en data y se creerá un peer como iniciador o no dependiendo si el jugador es iniciador o no.
+[Una vez tenemos el stream de audio](https://github.com/davidcanogallardo/escape-game/wiki/Frontend#para-enviar-a-traves-de-simplepeer=) nos situamos en App.js@startClientPeer() donde se iterarán los jugadores que están en data y se creerá un peer como iniciador o no dependiendo si el jugador es iniciador o no.
 ```jsx
 let players = data[0];
 players.forEach((player) => {
