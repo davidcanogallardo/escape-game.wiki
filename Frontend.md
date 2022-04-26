@@ -48,7 +48,7 @@ currentPage: function (newPage, oldPage) {
 
 ```
 
-# Gestión de micrófonos (Media Devices)
+# Media Devices (micrófono)
 ## Funcionamiento
 Cuando se carga la página se carga el script ``./src/js/media.js`` que guarda en ``window.mic`` un array de los micrófonos del ordenador.
 
@@ -63,12 +63,11 @@ window.mic: [
 ]
 ```
 
-Se utilizará el id del micrófono para obtener el stream de audio.
+El id del micrófono sirve para:
+- Probar tu micrófono (que lo que escucha el micrófono se escuche por los altavoces)
+- Enviar stream de audio a el compañero en una partida
 
-El id del micrófono que leerá SimplePeer está en mainMicId (en App.js).
-
-## Gestión
-### Cambiar de micrófono
+## Cambiar microfono
 El micrófono se cambia en el componente ``sound-settings.js``, cuando se selecciona un micrófono nuevo se cambia el valor de mainMicId (en App.js) se pone el id del micrófono seleccionado.
 
 ```jsx
@@ -78,7 +77,8 @@ updateMainMic(e) {
 },
 ```
 
-### Micrófono por defecto
+## Microfono por defecto
+La web necesita gestionar un micrófono por defecto para saber qué hacer cuando un usuario quiere jugar una partida (en la partida se usa el micrófono).
 
 #### Usuario con al menos un micrófono
 Para gestionar el micrófono por defecto hay que tener en cuenta dos cosas: 
@@ -124,6 +124,7 @@ if (this.mainMicId == null) {
     startPeerStream(startClientPeer, data);
 }
 ```
+
 ## Obtener stream de audio
 Para obtener el stream de audio se utiliza la función ``startStream()`` en "/src/js/media.js" 
 Que tiene estos parámetros:
@@ -132,7 +133,7 @@ Que tiene estos parámetros:
 - constraintCam
 - data: para simplepeer
 
-Qué es una función de callback?  
+### Que es una funcion de callback?  
 En JavaScript se puede pasar por parámetro una función y ejecutarla en cualquier momento, esto es útil para funciones asíncronas donde queremos que se ejecute cuando termine la función asíncrona, por ejemplo, queremos que después de obtener el stream de audio se ejecute el código para establecer una conexión por Peer enviando el stream de audio.
 
 constraintMic y constraintCam tienen esta estructura:
@@ -162,7 +163,7 @@ getusermedia(
 ```
 
 ### Para probar micrófono
-Para obtener el stream de audio para probar el micrófono (que lo que escucha el micrófono suene por tus altavoces) se llama a la función ``testMic(micID)`` en "/src/js/media.js" (esta función se llama desde el componente de settings de audio). Dicha función crea un constraint de micrófono con el id pasado por parámetro y llama a startStream pasándole como función de callback ``startTestMic()``.
+Para obtener el stream de audio para probar el micrófono (que lo que escucha el micrófono suene por tus altavoces) se llama a la función ``testMic(micID)`` en "/src/js/media.js" (esta función se llama desde el componente de settings de audio). Dicha función crea un constraint de micrófono con el id pasado por parámetro y llama a [startStream](Frontend.md#obtener-stream-de-audio) pasándole como función de callback ``startTestMic()``.
 
 En startMic() se comprueba si se está utilizando el micrófono, si no se está usando se cambia la fuente de audio de la etiqueta audio del componente de settings de audio y hace que se reproduzca el audio del micrófono, sino se quita el stream de audio de la etiqueta de audio.
 ```jsx
@@ -197,7 +198,7 @@ function startTestMic() {
 ```
 
 ### Para enviar a través de SimplePeer
-[Una vez ambos jugadores están en una sala](https://github.com/davidcanogallardo/escape-game/wiki/Comunicaci%C3%B3n#cola=), el servidor de node hará un emit llamado "matchFound", el siguiente paso sería conectar a los Peers, pero antes necesitamos su stream de audio, por que se llamará a la función ``startPeerStream()`` a esta función le pasaremos la función de callback que se ejecutará después de obtener el stream de audio y data que es la información que ha devuelto el servidor de node y necesitaremos después.
+[Una vez ambos jugadores están en una sala](Comunicaci%C3%B3n.md#cola), el servidor de node hará un emit llamado ``matchFound``. Al recibir el emit los usuarios debería iniciar el peer, pero antes necesitan el stream de audio, por lo tanto se llama a ``startPeerStream()`` ([dependiendo de si ha elegido un micrófono](Frontend.md#cambiar-microfono) o la web [ha elegido uno por defecto](Frontend.md#microfono-por-defecto)). A esta función le pasaremos la función de callback que se ejecutará después de obtener el stream de audio y data que es la información que ha devuelto el servidor de node y necesitaremos después.
 
 App.js
 ```jsx
@@ -213,6 +214,8 @@ socket.on("matchFound", function (data) {
 });
 ```
 
+> En el else, startClientPeer es la [función de callback](Frontend.md#que-es-una-funcion-de-callback) y data es lo que ha devuelto el socket y necesitaremos en al función de callback.
+
 Media.js
 ```jsx
 function startPeerStream(callback, data) {
@@ -226,7 +229,7 @@ function startPeerStream(callback, data) {
 }
 ```
 
-La función llamará a ``startStream`` y cuando tenga el stream de audio llamará al callback.
+La función llamará a [startStream](Frontend.md#obtener-stream-de-audio) y cuando tenga el stream de audio llamará al callback.
 
 
  
